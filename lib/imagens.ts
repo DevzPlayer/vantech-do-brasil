@@ -15,10 +15,12 @@ export const fotos: Record<"hero" | "processo" | "contato", FotoInfo> = {
 };
 
 // Foto por servico (chave = id do servico em lib/servicos.ts).
+// Servicos sem foto aqui aparecem sem imagem; para incluir, coloque a foto em
+// public/fotos/ e adicione uma linha com o id do servico.
 export const fotosServicos: Record<string, FotoInfo> = {
-  "infraestrutura-completa": { src: "/fotos/servico-infraestrutura-completa.jpg", alt: "Obra de infraestrutura", ilustrativa: true },
-  "instalacoes-especializadas": { src: "/fotos/servico-instalacoes-especializadas.jpg", alt: "Instalação de antenas em torre", ilustrativa: true },
-  "preventiva-e-zeladoria": { src: "/fotos/servico-preventiva-e-zeladoria.jpg", alt: "Manutenção preventiva", ilustrativa: true },
-  "vistorias-especializadas": { src: "/fotos/servico-vistorias-especializadas.webp", alt: "Vistoria técnica em estrutura", ilustrativa: true },
-  "construcao-civil": { src: "/fotos/servico-construcao-civil.webp", alt: "Obra civil e fundações", ilustrativa: true },
+  "implantacao-new-sites": { src: "/fotos/servico-infraestrutura-completa.jpg", alt: "Obra de infraestrutura", ilustrativa: true },
+  "implantacao-sites-compartilhados": { src: "/fotos/servico-instalacoes-especializadas.jpg", alt: "Instalação de antenas em torre", ilustrativa: true },
+  "reforcos": { src: "/fotos/servico-construcao-civil.webp", alt: "Obra civil e fundações", ilustrativa: true },
+  "vistoria-tecnica": { src: "/fotos/servico-vistorias-especializadas.webp", alt: "Vistoria técnica em estrutura", ilustrativa: true },
+  "manutencao": { src: "/fotos/servico-preventiva-e-zeladoria.jpg", alt: "Manutenção preventiva", ilustrativa: true },
 };

@@ -6,6 +6,19 @@ import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { Icon } from "./Icons";
 
+type NavItem = { label: string; href: string };
+
+// Aba "Clientes" logo depois de "Serviços" (ou no fim, se "Serviços" não existir em site.nav).
+// Se um dia você colocar "/clientes" direto em site.nav, esta parte não duplica o link.
+const nav: NavItem[] = (() => {
+  const itens: NavItem[] = [...site.nav];
+  if (!itens.some((n) => n.href === "/clientes")) {
+    const i = itens.findIndex((n) => n.label === "Serviços");
+    itens.splice(i >= 0 ? i + 1 : itens.length, 0, { label: "Clientes", href: "/clientes" });
+  }
+  return itens;
+})();
+
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -53,7 +66,7 @@ export default function Header() {
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
-          {site.nav.map((n) => {
+          {nav.map((n) => {
             const ativo = n.href === pathname;
             return (
               <a
@@ -88,7 +101,7 @@ export default function Header() {
           className="flex flex-col gap-1 border-t border-white/10 px-5 pb-5 pt-3 md:hidden"
           aria-label="Menu móvel"
         >
-          {site.nav.map((n) => (
+          {nav.map((n) => (
             <a
               key={n.href}
               href={link(n.href)}

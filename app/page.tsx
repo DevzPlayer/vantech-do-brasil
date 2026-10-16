@@ -4,44 +4,39 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import Foto from "@/components/Foto";
-import TowerArt from "@/components/TowerArt";
-import ServicosExplorer from "@/components/ServicosExplorer";
 import ChatWidget from "@/components/ChatWidget";
 import Year from "@/components/Year";
 import { Icon } from "@/components/Icons";
 import { site } from "@/lib/site";
-import { fotos } from "@/lib/imagens";
-import { contatoOficial, regioes } from "@/lib/servicos";
-
-type IconName = React.ComponentProps<typeof Icon>["name"];
+import { fotos, fotosServicos } from "@/lib/imagens";
+import { contatoOficial } from "@/lib/servicos";
+import { clientes } from "@/lib/clientes";
 
 export const metadata: Metadata = {
-  title: "Serviços | Vantech Engenharia",
+  title: "Clientes | Vantech Engenharia",
   description:
-    "Serviços de engenharia para telecomunicações, energia e infraestrutura: aquisição de sites, vistorias, obras civis e elétricas, instalações e manutenção preventiva.",
+    "Empresas de telecomunicações, torres e infraestrutura com as quais a Vantech Engenharia trabalha.",
 };
 
 const wa = (msg: string) =>
   `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
 
-const areas = [
+// Frentes de trabalho mostradas com foto (ids de lib/servicos.ts / lib/imagens.ts).
+const frentes = [
   {
-    icon: "tower",
-    titulo: "Telecomunicações",
-    texto:
-      "Torres, antenas, cabeamento e a infraestrutura que mantém as redes de comunicação funcionando.",
+    id: "implantacao-new-sites",
+    titulo: "Implantação",
+    texto: "Construção de new sites e de sites compartilhados.",
   },
   {
-    icon: "bolt",
-    titulo: "Energia",
-    texto:
-      "Redes e estações de energia, com obras elétricas de alta e baixa tensão e aterramento.",
+    id: "vistoria-tecnica",
+    titulo: "Vistorias e laudos",
+    texto: "Vistoria técnica e laudos de SPDA.",
   },
   {
-    icon: "hardhat",
-    titulo: "Infraestrutura",
-    texto:
-      "Obras civis, fundações e estruturas verticais, da escolha do local à manutenção.",
+    id: "manutencao",
+    titulo: "Manutenção",
+    texto: "Preventiva, corretiva e zeladoria dos sites.",
   },
 ];
 
@@ -65,8 +60,8 @@ function Titulo({
   );
 }
 
-export default function ServicosPage() {
-  const heroFoto = fotos.hero;
+export default function ClientesPage() {
+  const heroFoto = fotos.processo;
 
   return (
     <>
@@ -81,7 +76,7 @@ export default function ServicosPage() {
             aria-hidden="true"
           />
 
-          {/* Foto no desktop: ocupa a metade direita e some em degrade para o azul-marinho */}
+          {/* Foto no desktop: metade direita, some em degrade para o azul-marinho */}
           {heroFoto && (
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[55%] lg:block">
               <Foto foto={heroFoto} priority sizes="55vw" className="fade-left absolute inset-0" />
@@ -89,71 +84,50 @@ export default function ServicosPage() {
             </div>
           )}
 
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-28 sm:pt-32 lg:min-h-[640px] lg:grid-cols-2 lg:pb-24 lg:pt-36">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-28 sm:pt-32 lg:min-h-[520px] lg:grid-cols-2 lg:pb-20 lg:pt-36">
             <div>
-              <span className="eyebrow">Telecom · Energia · Infraestrutura</span>
+              <span className="eyebrow">Clientes</span>
               <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-                Soluções em <span className="text-brand">telecomunicações</span>, energia e
-                infraestrutura
+                Empresas com as quais a Vantech trabalha
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-                Do local escolhido à manutenção: veja o que a Vantech faz em cada etapa de um
-                projeto e como cada serviço funciona.
+                Operadoras, empresas de torres e fornecedores de tecnologia que contam com a
+                Vantech na construção, na instalação e na manutenção da infraestrutura de suas
+                redes.
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="#servicos" className="btn-primary">
-                  Conhecer os serviços <Icon name="arrow" />
-                </a>
-                <a
-                  href={wa("Olá! Vim pelo site e quero falar sobre um projeto.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ghost"
-                >
-                  Falar com a equipe
-                </a>
-              </div>
             </div>
 
-            {/* Sem foto: composicao com a torre. Com foto: bloco no celular/tablet. */}
-            {heroFoto ? (
+            {/* Foto no celular/tablet */}
+            {heroFoto && (
               <Foto
                 foto={heroFoto}
                 sizes="100vw"
                 className="fade-top relative aspect-[16/10] w-full rounded-2xl lg:hidden"
               />
-            ) : (
-              <div className="relative mx-auto hidden aspect-[4/5] w-full max-w-sm lg:block">
-                <TowerArt />
-              </div>
             )}
           </div>
         </section>
 
-        {/* APRESENTACAO */}
+        {/* LOGOS */}
         <section className="border-y border-white/10 bg-ink-900/60 py-20 md:py-28">
-          <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <Reveal>
-              <Titulo eyebrow="A empresa">Engenharia que sustenta a infraestrutura</Titulo>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
-                A Vantech é uma empresa de engenharia civil com foco na construção e manutenção de
-                torres de telecomunicações, e também atua em redes de energia e obras. Ela não é
-                uma operadora: trabalha na estrutura por trás das redes, apoiando quem precisa
-                implantar, ampliar ou manter esses locais.
-              </p>
-            </Reveal>
+          <div className="mx-auto max-w-6xl px-5">
+            <Titulo eyebrow="Quem confia na gente">Nossos clientes</Titulo>
 
-            <Reveal delay={100}>
-              <ul className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-ink-800/50">
-                {areas.map((a) => (
-                  <li key={a.titulo} className="flex gap-5 p-6 sm:p-7">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/5 text-sky-300">
-                      <Icon name={a.icon as IconName} className="h-6 w-6" />
-                    </span>
-                    <div>
-                      <h3 className="text-lg font-bold text-white">{a.titulo}</h3>
-                      <p className="mt-1.5 text-base leading-relaxed text-slate-300">{a.texto}</p>
-                    </div>
+            <Reveal>
+              <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                {clientes.map((c) => (
+                  <li
+                    key={c.nome}
+                    className="flex h-36 items-center justify-center rounded-2xl bg-white p-6 sm:h-40"
+                  >
+                    <Image
+                      src={c.logo}
+                      alt={c.nome}
+                      width={c.largura}
+                      height={c.altura}
+                      sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
+                      className="max-h-full w-auto max-w-full object-contain"
+                    />
                   </li>
                 ))}
               </ul>
@@ -161,71 +135,44 @@ export default function ServicosPage() {
           </div>
         </section>
 
-        {/* SERVICOS */}
-        <section id="servicos" className="scroll-mt-20 py-20 md:py-28">
+        {/* O QUE FAZEMOS */}
+        <section className="py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5">
             <Titulo
               eyebrow="O que fazemos"
-              sub="Filtre por área e clique em um serviço. Cada um mostra o que a empresa informa, como ele funciona, aplicações e benefícios."
+              sub="Do projeto à manutenção, a Vantech cuida de cada etapa da infraestrutura dos sites."
             >
-              Escolha um serviço para ver os detalhes
+              Serviços para quem mantém as redes funcionando
             </Titulo>
-            <div className="mt-12">
-              <ServicosExplorer />
+
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {frentes.map((f, i) => {
+                const foto = fotosServicos[f.id];
+                return (
+                  <Reveal key={f.id} delay={i * 80}>
+                    <Link
+                      href="/servicos#servicos"
+                      className="group block overflow-hidden rounded-2xl border border-white/10 bg-ink-800/50"
+                    >
+                      {foto && (
+                        <Foto
+                          foto={foto}
+                          sizes="(min-width: 768px) 33vw, 100vw"
+                          className="relative aspect-[4/3] w-full"
+                        />
+                      )}
+                      <div className="p-6">
+                        <h3 className="text-lg font-bold text-white">{f.titulo}</h3>
+                        <p className="mt-1.5 text-base leading-relaxed text-slate-300">{f.texto}</p>
+                        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 group-hover:text-white">
+                          Ver serviços <Icon name="arrow" className="h-4 w-4" />
+                        </span>
+                      </div>
+                    </Link>
+                  </Reveal>
+                );
+              })}
             </div>
-          </div>
-        </section>
-
-        {/* COMO TRABALHAMOS */}
-        <section className="relative overflow-hidden border-y border-white/10 bg-[#071634] py-20 md:py-28">
-          {fotos.processo && (
-            <Foto
-              foto={fotos.processo}
-              sizes="100vw"
-              className="absolute inset-0 opacity-15"
-            />
-          )}
-          <div className="relative mx-auto max-w-6xl px-5">
-            <Titulo eyebrow="Como trabalhamos">Do diagnóstico à entrega</Titulo>
-
-            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-              <div
-                aria-hidden="true"
-                className="absolute bottom-2 left-5 top-2 w-px bg-white/15 md:bottom-auto md:left-5 md:right-5 md:top-5 md:h-px md:w-auto"
-              />
-              {site.steps.map((s, i) => (
-                <li key={s.title} className="relative pl-16 md:pl-0 md:pt-16">
-                  <span className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full bg-brand text-sm font-bold text-white ring-8 ring-[#071634]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-xl font-bold text-white">{s.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-300">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ATUACAO */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div>
-              <Titulo
-                eyebrow="Onde atuamos"
-                sub="Localidades informadas pela empresa. A disponibilidade depende do projeto; para outras cidades, fale com a equipe."
-              >
-                Presença em todas as regiões
-              </Titulo>
-            </div>
-
-            <dl className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-ink-800/40">
-              {regioes.map((r) => (
-                <div key={r.nome} className="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:p-6">
-                  <dt className="text-lg font-bold text-white">{r.nome}</dt>
-                  <dd className="text-base leading-relaxed text-slate-300">{r.locais}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 
@@ -242,22 +189,22 @@ export default function ServicosPage() {
               )}
               <div className="relative">
                 <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                  Tem um projeto em mente?
+                  Quer trabalhar com a Vantech?
                 </h2>
                 <p className="mx-auto mt-4 max-w-xl text-lg text-blue-100">
                   Conte o que você precisa e a equipe da Vantech avalia o melhor caminho.
                 </p>
                 <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                   <a
-                    href={wa("Olá! Vim pelo site e quero um orçamento.")}
+                    href={wa("Olá! Vim pelo site e quero falar sobre um projeto.")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary"
                   >
                     Chamar no WhatsApp <Icon name="arrow" />
                   </a>
-                  <Link href="/#contato" className="btn-ghost !border-white/40">
-                    Enviar pelo formulário
+                  <Link href="/servicos" className="btn-ghost !border-white/40">
+                    Ver os serviços
                   </Link>
                 </div>
               </div>
@@ -285,6 +232,7 @@ export default function ServicosPage() {
             <ul className="mt-4 space-y-2.5 text-base">
               <li><Link href="/" className="text-slate-300 hover:text-white">Início</Link></li>
               <li><Link href="/servicos" className="text-slate-300 hover:text-white">Serviços</Link></li>
+              <li><Link href="/clientes" className="text-slate-300 hover:text-white">Clientes</Link></li>
               <li><Link href="/#contato" className="text-slate-300 hover:text-white">Contato</Link></li>
             </ul>
           </nav>
