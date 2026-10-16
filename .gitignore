@@ -46,3 +46,4 @@ node_modules
 chat-server/data/
 chat-server/node_modules
 *.log
+chat-server/*.backup-*
