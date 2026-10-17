@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import ServicosExplorer from "@/components/ServicosExplorer";
+import ServicosHero from "@/components/ServicosHero";
 import ChatWidget from "@/components/ChatWidget";
 import Year from "@/components/Year";
 import { Icon } from "@/components/Icons";
@@ -47,33 +48,8 @@ export default function ServicosPage() {
       <Header />
 
       <main>
-        {/* HERO */}
-        <section className="bg-grid relative overflow-hidden pb-16 pt-32 md:pb-20 md:pt-40">
-          <div className="pointer-events-none absolute -top-40 right-0 h-[480px] w-[480px] rounded-full bg-brand/10 blur-3xl" />
-          <div className="relative mx-auto max-w-6xl px-5">
-            <span className="eyebrow">Serviços</span>
-            <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl">
-              Soluções em <span className="text-brand">telecomunicações, energia e infraestrutura</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg text-slate-400">
-              Do local escolhido à manutenção: veja o que a Vantech faz em cada etapa de um projeto
-              e como cada serviço funciona.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#servicos" className="btn-primary">
-                Conhecer os serviços <Icon name="arrow" />
-              </a>
-              <a
-                href={wa("Olá! Vim pelo site e quero falar sobre um projeto.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost"
-              >
-                Falar no WhatsApp
-              </a>
-            </div>
-          </div>
-        </section>
+        {/* HERO (carrossel de fotos) */}
+        <ServicosHero />
 
         {/* VISAO GERAL */}
         <section className="border-y border-white/10 bg-ink-900/60 py-16">
