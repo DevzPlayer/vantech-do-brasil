@@ -66,6 +66,9 @@ export default function Footer() {
 
       <p className="relative mx-auto mt-10 max-w-6xl border-t border-white/10 px-5 pt-6 text-sm text-slate-500">
         © <Year /> {site.legalName}. Todos os direitos reservados.
+        <Link href="/login" className="ml-4 text-slate-600 transition hover:text-slate-300">
+          Área restrita
+        </Link>
       </p>
     </footer>
   );
