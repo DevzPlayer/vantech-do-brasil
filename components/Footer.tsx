@@ -18,7 +18,7 @@ export default function Footer() {
             alt="Vantech Engenharia"
             width={900}
             height={342}
-            className="h-12 w-auto"
+            className="h-16 w-auto drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]"
           />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
             Engenharia civil com foco em torres de telecomunicações, redes de energia e obras.

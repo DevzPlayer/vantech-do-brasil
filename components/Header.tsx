@@ -53,7 +53,7 @@ export default function Header() {
           : ""
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5">
         <a
           href={link("#inicio")}
           aria-label="Vantech Engenharia - início"
@@ -65,7 +65,7 @@ export default function Header() {
             width={900}
             height={342}
             priority
-            className="h-11 w-auto"
+            className="h-14 w-auto drop-shadow-[0_0_10px_rgba(255,255,255,0.25)] transition duration-300 hover:scale-105 md:h-16"
           />
         </a>
 
