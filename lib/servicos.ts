@@ -302,7 +302,7 @@ export const regioes: { nome: string; locais: string }[] = [
 // Dados de contato CONFIRMADOS no site oficial (vantechdobrasil.com.br).
 // Confirme com a empresa antes de publicar.
 export const contatoOficial = {
-  telefone: "+55 92 9292-5200",
-  whatsapp: "559292925200", // so digitos, usado em wa.me
+  telefone: "+55 92 99292-5200",
+  whatsapp: "5592992925200", // so digitos, usado em wa.me
   endereco: "Avenida Creta, 12, Nova Cidade, Manaus - AM, CEP 69097-438",
 };

@@ -1,90 +1,66 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Foto from "@/components/Foto";
 import ChatWidget from "@/components/ChatWidget";
+import EscopoTecnico from "@/components/EscopoTecnico";
 import { Icon } from "@/components/Icons";
-import { site } from "@/lib/site";
 import { fotos, fotosServicos, type FotoInfo } from "@/lib/imagens";
-import { servicos, regioes, contatoOficial } from "@/lib/servicos";
-
-type IconName = React.ComponentProps<typeof Icon>["name"];
+import { contatoOficial } from "@/lib/servicos";
+import { clientes } from "@/lib/clientes";
 
 export const metadata: Metadata = {
   title: "Quem somos | Vantech Engenharia",
   description:
-    "A Vantech é uma empresa de engenharia civil com foco na construção e manutenção de torres de telecomunicações, redes de energia e obras.",
+    "A Vantech do Brasil atua desde 2007 em construção e obras civis e na manutenção preventiva e corretiva de torres de telecomunicação.",
 };
 
 const wa = (msg: string) =>
   `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
 
-/* ------------------------------------------------------------------
-   TEXTOS DA PAGINA. Tudo que aparece aqui pode ser editado nesta area.
-   >>> CONFIRMAR com o portfolio da empresa antes de publicar. <<<
-   Nao ha numeros (anos, obras, estados) de proposito: so entram dados confirmados.
-------------------------------------------------------------------- */
-const intro = {
-  titulo: "Engenharia que sustenta a infraestrutura",
-  paragrafos: [
-    "A Vantech é uma empresa de engenharia civil com foco na construção e manutenção de torres de telecomunicações. Também atua em redes de energia e obras.",
-    "Ela não é uma operadora: trabalha na estrutura por trás das redes, apoiando operadoras, empresas de torres e fornecedores de tecnologia que precisam implantar, ampliar ou manter seus sites.",
-    "Do local escolhido à manutenção, a equipe acompanha cada etapa do projeto, com documentação e relatório fotográfico.",
-  ],
-};
-
-const destaques = [
-  "Engenharia civil com foco em torres de telecomunicações",
-  "Atuação também em redes de energia e obras",
-  "Presença em todas as regiões do país",
+/* Textos conforme o portfolio da empresa (2024, rev. 02). */
+const numeros = [
+  { valor: "2007", rotulo: "no mercado desde" },
+  { valor: "Todos", rotulo: "os estados do Brasil com técnicos" },
+  { valor: "10", rotulo: "bases principais pelo país" },
 ];
 
-const pilares: { icon: IconName; titulo: string; texto: string }[] = [
+const identidade = [
   {
-    icon: "tower",
-    titulo: "Telecomunicações",
+    icon: "target",
+    titulo: "Missão",
     texto:
-      "Torres, antenas, cabeamento e a infraestrutura que mantém as redes de comunicação funcionando.",
+      "Ser uma empresa ágil, competitiva e inovadora em seus segmentos de mercado, fornecendo soluções adequadas e de alto valor agregado aos clientes, através de pessoas comprometidas e focadas no atendimento aos requisitos.",
   },
   {
-    icon: "bolt",
-    titulo: "Energia",
+    icon: "eye",
+    titulo: "Visão",
     texto:
-      "Instalações e manutenção elétrica de média e baixa tensão, com laudos de SPDA.",
+      "Ser reconhecida como uma das melhores empresas de soluções em infraestrutura, aprimorar o nível de excelência e expandir para novas áreas, de forma lucrativa, contínua e duradoura.",
   },
   {
-    icon: "hardhat",
-    titulo: "Infraestrutura",
-    texto:
-      "Implantação de sites, vias de acesso, reforços e estruturas metálicas, da obra à manutenção.",
+    icon: "star",
+    titulo: "Valores",
+    texto: "Qualidade, dinamismo e confiabilidade em todas as ações.",
   },
 ];
 
-// Missao, visao e valores: texto generico. CONFIRMAR com a empresa.
-const valores = [
-  {
-    icon: "shield" as IconName,
-    titulo: "Segurança",
-    texto: "Trabalho em altura e elétrico exige procedimento, equipamento e equipe preparada.",
-  },
-  {
-    icon: "clock" as IconName,
-    titulo: "Compromisso com o prazo",
-    texto: "Planejamento antes da obra e comunicação clara durante a execução.",
-  },
-  {
-    icon: "camera" as IconName,
-    titulo: "Transparência",
-    texto: "Relatório fotográfico e documentação técnica a cada etapa.",
-  },
-  {
-    icon: "users" as IconName,
-    titulo: "Equipe qualificada",
-    texto: "Profissionais com experiência real em campo, do projeto à manutenção.",
-  },
+const basesPrincipais = [
+  "Belém (PA)",
+  "Macapá (AP)",
+  "Manaus (AM)",
+  "Porto Velho (RO)",
+  "Recife (PE)",
+  "Salvador (BA)",
+  "Goiânia (GO)",
+  "São Paulo (SP)",
+  "Curitiba (PR)",
+  "Florianópolis (SC)",
 ];
+const regioesAtuacao = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
 
 const galeria = [
   fotos.processo,
@@ -147,18 +123,24 @@ export default function QuemSomosPage() {
           />
 
           <div className="mx-auto max-w-6xl px-5">
-            <nav aria-label="Você está em" className="animate-[subir_0.7s_ease-out_both] text-sm text-slate-400">
+            <nav
+              aria-label="Você está em"
+              className="animate-[subir_0.7s_ease-out_both] text-sm text-slate-400"
+            >
               <Link href="/" className="link-anim hover:text-white">Início</Link>
               <span className="mx-2" aria-hidden="true">/</span>
               <span className="text-slate-200">Quem somos</span>
             </nav>
-            <span className="eyebrow mt-6 animate-[subir_0.8s_0.05s_ease-out_both]">Quem somos</span>
+            <span className="eyebrow mt-6 animate-[subir_0.8s_0.05s_ease-out_both]">
+              Desde 2007
+            </span>
             <h1 className="mt-5 max-w-3xl animate-[subir_0.8s_0.15s_ease-out_both] text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Construímos a estrutura que mantém o Brasil <span className="texto-brand">conectado</span>
+              Mais de uma década construindo a estrutura que mantém o Brasil{" "}
+              <span className="texto-brand">conectado</span>
             </h1>
             <p className="mt-6 max-w-2xl animate-[subir_0.8s_0.25s_ease-out_both] text-lg leading-relaxed text-slate-200 sm:text-xl">
-              Engenharia civil para torres de telecomunicações, redes de energia e obras, em todas as
-              regiões do país.
+              Construção e obras civis, manutenção preventiva e corretiva de torres de
+              telecomunicação, e agora também obras e reformas condominiais.
             </p>
             <div className="mt-9 flex animate-[subir_0.8s_0.35s_ease-out_both] flex-col gap-3 sm:flex-row">
               <Link href="/servicos" className="btn-primary">
@@ -176,166 +158,164 @@ export default function QuemSomosPage() {
           </div>
         </section>
 
-        {/* APRESENTACAO */}
+        {/* APRESENTACAO + NUMEROS */}
         <section className="relative overflow-hidden py-20 md:py-28">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2 lg:gap-16">
             <Reveal variant="left">
-              <Titulo eyebrow="A empresa">{intro.titulo}</Titulo>
+              <Titulo eyebrow="Quem somos">Engenharia que sustenta a infraestrutura</Titulo>
               <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-slate-300">
-                {intro.paragrafos.map((t) => (
-                  <p key={t}>{t}</p>
+                <p>
+                  A Vantech do Brasil atua no mercado desde 2007 e é uma empresa especializada no
+                  ramo de Construção e Obras Civis, além de Manutenções Preventivas e Corretivas
+                  de Torres de Telecomunicação.
+                </p>
+                <p>
+                  Agora, a empresa atua também em Obras e Reformas Condominiais, levando para esse
+                  segmento a experiência de campo acumulada em obras de infraestrutura.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal variant="right" delay={100}>
+              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                {numeros.map((n) => (
+                  <div
+                    key={n.rotulo}
+                    className="group rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800/70 to-ink-900/80 p-6 text-center transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-2xl hover:shadow-brand/15"
+                  >
+                    <p className="texto-brand text-4xl font-extrabold sm:text-5xl tracking-tight transition duration-300 group-hover:scale-110">
+                      {n.valor}
+                    </p>
+                    <p className="mt-2 text-sm font-medium leading-snug text-slate-300">{n.rotulo}</p>
+                  </div>
                 ))}
               </div>
-              <ul className="mt-8 space-y-3">
-                {destaques.map((d) => (
+            </Reveal>
+          </div>
+        </section>
+
+        {/* MISSAO / VISAO / VALORES */}
+        <section className="relative overflow-hidden border-y border-white/10 bg-ink-900/60 py-20 md:py-28">
+          <div className="bg-grid absolute inset-0 opacity-40" aria-hidden="true" />
+          <div className="relative mx-auto max-w-6xl px-5">
+            <Reveal>
+              <Titulo eyebrow="Sobre a empresa" centro>
+                Missão, visão e valores
+              </Titulo>
+            </Reveal>
+            <div className="mt-12 grid auto-rows-fr gap-5 md:grid-cols-3">
+              {identidade.map((x, i) => (
+                <Reveal key={x.titulo} delay={i * 100} className="h-full">
+                  <div className="group h-full rounded-2xl border border-white/10 bg-ink-900/80 p-8 transition duration-300 hover:-translate-y-2 hover:border-accent/60 hover:bg-ink-800 hover:shadow-2xl hover:shadow-accent/20">
+                    <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/20 text-sky-300 transition duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
+                      <Icon name={x.icon} className="h-8 w-8" />
+                    </span>
+                    <h3 className="mt-7 text-2xl font-bold text-white">{x.titulo}</h3>
+                    <p className="mt-3 text-base leading-relaxed text-slate-300">{x.texto}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ESCOPO TECNICO */}
+        <section className="py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <Reveal>
+              <Titulo
+                eyebrow="Escopo técnico"
+                sub="Escolha uma área para ver o que a Vantech executa em cada etapa."
+              >
+                O que a Vantech faz em campo
+              </Titulo>
+            </Reveal>
+            <Reveal className="mt-12">
+              <EscopoTecnico />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ATUACAO */}
+        <section className="relative overflow-hidden border-y border-white/10 bg-[#071634] py-20 md:py-28">
+          {fotos.contato && (
+            <Foto foto={fotos.contato} sizes="100vw" className="absolute inset-0 opacity-10" />
+          )}
+          <div className="relative mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <Reveal variant="left">
+              <Titulo
+                eyebrow="Atuação"
+                sub="A empresa possui técnicos em todos os estados do Brasil, com bases principais em dez capitais e bases secundárias nas demais."
+              >
+                Presença em todas as regiões
+              </Titulo>
+              <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Regiões">
+                {regioesAtuacao.map((r) => (
                   <li
-                    key={d}
-                    className="group flex items-start gap-3 text-base text-slate-200 transition hover:translate-x-1.5 hover:text-white"
+                    key={r}
+                    className="rounded-full border border-white/15 bg-ink-950/40 px-4 py-2 text-[15px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand"
                   >
-                    <span
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand transition group-hover:scale-150"
-                      aria-hidden="true"
-                    />
-                    {d}
+                    {r}
                   </li>
                 ))}
               </ul>
             </Reveal>
 
             <Reveal variant="right" delay={100}>
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-brand/40 via-transparent to-accent/40 blur-xl"
-                />
-                {galeria[1] ? (
-                  <Foto
-                    foto={galeria[1]}
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="zoom-foto relative aspect-[4/3] w-full rounded-2xl border border-white/10"
-                  />
-                ) : (
-                  <div className="bg-grid relative grid aspect-[4/3] w-full place-items-center rounded-2xl border border-white/10 bg-ink-800/60">
-                    <Icon name="tower" className="h-20 w-20 text-sky-300/70" />
-                  </div>
-                )}
+              <div className="rounded-2xl border border-white/10 bg-ink-950/50 p-6 backdrop-blur sm:p-8">
+                <h3 className="text-sm font-semibold uppercase tracking-widest text-brand">
+                  Bases principais
+                </h3>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {basesPrincipais.map((b) => (
+                    <li
+                      key={b}
+                      className="group flex items-center gap-3 text-base text-slate-100 transition hover:translate-x-1.5 hover:text-white"
+                    >
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand/15 text-brand transition group-hover:bg-brand group-hover:text-white">
+                        <Icon name="pin" className="h-4 w-4" />
+                      </span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 border-t border-white/10 pt-5 text-base text-slate-300">
+                  <span className="font-semibold text-white">Bases secundárias:</span> demais
+                  capitais.
+                </p>
               </div>
             </Reveal>
           </div>
         </section>
 
-        {/* PILARES */}
-        <section className="relative overflow-hidden border-y border-white/10 bg-ink-900/60 py-20 md:py-28">
-          <div className="bg-grid absolute inset-0 opacity-40" aria-hidden="true" />
-          <div className="relative mx-auto max-w-6xl px-5">
-            <Reveal>
-              <Titulo eyebrow="Onde atuamos" centro>
-                Três frentes, uma mesma base de engenharia
-              </Titulo>
-            </Reveal>
-            <div className="mt-12 grid auto-rows-fr gap-5 md:grid-cols-3">
-              {pilares.map((p, i) => (
-                <Reveal key={p.titulo} delay={i * 100} className="h-full">
-                  <div className="group h-full rounded-2xl border border-white/10 bg-ink-900/80 p-8 transition duration-300 hover:-translate-y-2 hover:border-accent/60 hover:bg-ink-800 hover:shadow-2xl hover:shadow-accent/20">
-                    <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/20 text-sky-300 transition duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
-                      <Icon name={p.icon} className="h-8 w-8" />
-                    </span>
-                    <h3 className="mt-7 text-2xl font-bold text-white">{p.titulo}</h3>
-                    <p className="mt-3 text-base leading-relaxed text-slate-300">{p.texto}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* O QUE FAZEMOS (resumo dos servicos) */}
-        <section className="py-20 md:py-28">
+        {/* CLIENTES */}
+        <section className="py-20 md:py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
-              <Titulo
-                eyebrow="O que fazemos"
-                sub="Do local escolhido à manutenção, cada etapa do projeto tem uma equipe e um serviço."
-              >
-                Serviços que a Vantech executa
+              <Titulo eyebrow="Clientes" centro>
+                Prestamos serviços para
               </Titulo>
             </Reveal>
-            <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {servicos.map((s, i) => (
-                <li key={s.id} className="h-full">
-                  <Reveal delay={(i % 3) * 70} className="h-full">
-                    <Link
-                      href="/servicos#servicos"
-                      className="group flex h-full items-center gap-4 rounded-xl border border-white/10 bg-ink-800/40 p-4 transition duration-300 hover:-translate-y-1 hover:border-brand/50 hover:bg-ink-800 hover:shadow-lg hover:shadow-brand/10"
-                    >
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white/5 text-sky-300 transition duration-300 group-hover:bg-brand group-hover:text-white">
-                        <Icon name={s.icon as IconName} className="h-5 w-5" />
-                      </span>
-                      <span className="flex-1 text-base font-semibold leading-snug text-white">
-                        {s.titulo}
-                      </span>
-                      <Icon
-                        name="arrow"
-                        className="h-4 w-4 shrink-0 text-slate-500 transition duration-300 group-hover:translate-x-1.5 group-hover:text-brand"
-                      />
-                    </Link>
-                  </Reveal>
+          </div>
+          <div className="marquee mt-12">
+            <ul className="marquee-track" aria-label="Logos de clientes">
+              {[...clientes, ...clientes].map((c, i) => (
+                <li
+                  key={`${c.nome}-${i}`}
+                  aria-hidden={i >= clientes.length ? true : undefined}
+                  className="logo-card flex h-28 w-52 shrink-0 items-center justify-center rounded-2xl bg-white p-5 sm:h-32 sm:w-60"
+                >
+                  <Image
+                    src={c.logo}
+                    alt={i >= clientes.length ? "" : c.nome}
+                    width={c.largura}
+                    height={c.altura}
+                    sizes="240px"
+                    className="max-h-full w-auto max-w-full object-contain"
+                  />
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* VALORES */}
-        <section className="relative overflow-hidden border-y border-white/10 bg-[#071634] py-20 md:py-28">
-          {fotos.contato && (
-            <Foto foto={fotos.contato} sizes="100vw" className="absolute inset-0 opacity-10" />
-          )}
-          <div className="relative mx-auto max-w-6xl px-5">
-            <Reveal>
-              <Titulo eyebrow="Como trabalhamos" centro>
-                O que guia o nosso trabalho
-              </Titulo>
-            </Reveal>
-            <div className="mt-12 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {valores.map((v, i) => (
-                <Reveal key={v.titulo} delay={i * 80} variant="zoom" className="h-full">
-                  <div className="group h-full rounded-2xl border border-white/10 bg-ink-950/50 p-7 backdrop-blur transition duration-300 hover:-translate-y-2 hover:border-brand/50">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand/15 text-brand transition duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-brand group-hover:text-white">
-                      <Icon name={v.icon} className="h-6 w-6" />
-                    </span>
-                    <h3 className="mt-5 text-lg font-bold text-white">{v.titulo}</h3>
-                    <p className="mt-2 text-base leading-relaxed text-slate-300">{v.texto}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* PASSOS */}
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-6xl px-5">
-            <Reveal>
-              <Titulo eyebrow="Do diagnóstico à entrega">Como um projeto acontece</Titulo>
-            </Reveal>
-            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-              <div
-                aria-hidden="true"
-                className="absolute bottom-2 left-5 top-2 w-px bg-white/15 md:bottom-auto md:left-5 md:right-5 md:top-5 md:h-px md:w-auto"
-              />
-              {site.steps.map((s, i) => (
-                <li key={s.title} className="group relative pl-16 md:pl-0 md:pt-16">
-                  <span className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full bg-brand text-sm font-bold text-white ring-8 ring-ink-950 transition duration-300 group-hover:scale-125 group-hover:shadow-lg group-hover:shadow-brand/50">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-xl font-bold text-white transition group-hover:text-brand">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-300">{s.text}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
@@ -369,35 +349,6 @@ export default function QuemSomosPage() {
             </div>
           </section>
         )}
-
-        {/* ATUACAO */}
-        <section className="border-y border-white/10 bg-ink-900/60 py-20 md:py-28">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <Reveal>
-              <Titulo
-                eyebrow="Onde atuamos"
-                sub="Localidades informadas pela empresa. A disponibilidade depende do projeto; para outras cidades, fale com a equipe."
-              >
-                Presença em todas as regiões
-              </Titulo>
-            </Reveal>
-            <Reveal delay={100}>
-              <dl className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-ink-800/40">
-                {regioes.map((r) => (
-                  <div
-                    key={r.nome}
-                    className="grid gap-2 p-5 transition duration-300 hover:bg-white/5 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:p-6"
-                  >
-                    <dt className="border-l-2 border-brand pl-3 text-lg font-bold text-white">
-                      {r.nome}
-                    </dt>
-                    <dd className="text-base leading-relaxed text-slate-300">{r.locais}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          </div>
-        </section>
 
         {/* CHAMADA */}
         <section className="relative overflow-hidden py-20 md:py-24">
