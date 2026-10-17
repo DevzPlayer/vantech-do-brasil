@@ -1,0 +1,1880 @@
+﻿
+===== app\page.tsx =====
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import Header from "@/components/Header";
+import HeroSlider from "@/components/HeroSlider";
+import Reveal from "@/components/Reveal";
+import Foto from "@/components/Foto";
+import ContactForm from "@/components/ContactForm";
+import ChatWidget from "@/components/ChatWidget";
+import Year from "@/components/Year";
+import { Icon } from "@/components/Icons";
+import { site } from "@/lib/site";
+import { fotos, fotosServicos, type FotoInfo } from "@/lib/imagens";
+import { servicos, regioes, contatoOficial } from "@/lib/servicos";
+import { clientes } from "@/lib/clientes";
+
+type IconName = React.ComponentProps<typeof Icon>["name"];
+
+export const metadata: Metadata = {
+  title: "Vantech Engenharia | Telecomunicações, energia e infraestrutura",
+  description:
+    "Engenharia civil com foco na construção e manutenção de torres de telecomunicações, redes de energia e obras. Implantação de sites, reforços, vistorias, laudos de SPDA e manutenção.",
+};
+
+const wa = (msg: string) =>
+  `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+const pilares = [
+  {
+    icon: "tower",
+    titulo: "Telecomunicações",
+    texto:
+      "Torres, antenas, cabeamento e a infraestrutura que mantém as redes de comunicação funcionando.",
+  },
+  {
+    icon: "bolt",
+    titulo: "Energia",
+    texto:
+      "Instalações e manutenção elétrica de média e baixa tensão, com laudos de SPDA para proteção contra descargas atmosféricas.",
+  },
+  {
+    icon: "hardhat",
+    titulo: "Infraestrutura",
+    texto:
+      "Implantação de sites, reforços, estruturas metálicas, vias de acesso e faixa de servidão, da implantação à manutenção.",
+  },
+];
+
+const destaques = [
+  "Engenharia civil com foco em torres de telecomunicações",
+  "Atuação também em redes de energia e obras",
+  "Presença em todas as regiões do país",
+];
+
+const galeria = [
+  fotos.hero,
+  fotos.processo,
+  fotos.contato,
+  fotosServicos["implantacao-new-sites"],
+  fotosServicos["implantacao-sites-compartilhados"],
+  fotosServicos["reforcos"],
+  fotosServicos["vistoria-tecnica"],
+  fotosServicos["manutencao"],
+].filter((f): f is NonNullable<FotoInfo> => Boolean(f));
+
+function Titulo({
+  eyebrow,
+  children,
+  sub,
+}: {
+  eyebrow: string;
+  children: React.ReactNode;
+  sub?: string;
+}) {
+  return (
+    <div className="max-w-3xl">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.6rem]">
+        {children}
+      </h2>
+      {sub && <p className="mt-5 text-lg leading-relaxed text-slate-300">{sub}</p>}
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+
+      <main>
+        {/* BANNERS (troca automática) */}
+        <HeroSlider />
+
+        {/* SERVICOS */}
+        <section id="servicos" className="scroll-mt-20 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <Titulo
+              eyebrow="Nossos serviços"
+              sub="Da implantação à manutenção, a Vantech cuida de cada etapa da infraestrutura dos sites."
+            >
+              Soluções para cada etapa do projeto
+            </Titulo>
+
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {servicos.map((s, i) => (
+                <li key={s.id}>
+                  <Reveal delay={(i % 3) * 80}>
+                    <Link
+                      href="/servicos#servicos"
+                      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-ink-800/50 p-6 transition hover:border-white/25 hover:bg-ink-800"
+                    >
+                      <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/5 text-sky-300">
+                        <Icon name={s.icon as IconName} className="h-6 w-6" />
+                      </span>
+                      <h3 className="mt-5 text-lg font-bold text-white">{s.titulo}</h3>
+                      <p className="mt-2 flex-1 text-base leading-relaxed text-slate-300">
+                        {s.resumo}
+                      </p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 group-hover:text-white">
+                        Saiba mais <Icon name="arrow" className="h-4 w-4" />
+                      </span>
+                    </Link>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* EXPERTISE */}
+        <section className="border-y border-white/10 bg-ink-900/60 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <Titulo eyebrow="Expertise técnica">Engenharia aplicada a ambientes reais</Titulo>
+
+            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-3">
+              {pilares.map((p, i) => (
+                <Reveal key={p.titulo} delay={i * 80}>
+                  <div className="h-full bg-ink-900 p-7 sm:p-8">
+                    <span className="grid h-14 w-14 place-items-center rounded-xl bg-accent/20 text-sky-300">
+                      <Icon name={p.icon as IconName} className="h-7 w-7" />
+                    </span>
+                    <h3 className="mt-6 text-xl font-bold text-white">{p.titulo}</h3>
+                    <p className="mt-3 text-base leading-relaxed text-slate-300">{p.texto}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SOBRE */}
+        <section id="sobre" className="scroll-mt-20 py-20 md:py-28">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2 lg:gap-16">
+            <Reveal>
+              <Titulo eyebrow="Sobre a empresa">Engenharia que sustenta a infraestrutura</Titulo>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+                A Vantech é uma empresa de engenharia civil com foco na construção e manutenção de
+                torres de telecomunicações, e também atua em redes de energia e obras. Ela não é
+                uma operadora: trabalha na estrutura por trás das redes, apoiando quem precisa
+                implantar, ampliar ou manter esses locais.
+              </p>
+              <ul className="mt-8 space-y-3">
+                {destaques.map((d) => (
+                  <li key={d} className="flex items-start gap-3 text-base text-slate-200">
+                    <span
+                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"
+                      aria-hidden="true"
+                    />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            {fotos.processo && (
+              <Reveal delay={100}>
+                <Foto
+                  foto={fotos.processo}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl"
+                />
+              </Reveal>
+            )}
+          </div>
+        </section>
+
+        {/* CLIENTES */}
+        <section id="clientes" className="scroll-mt-20 border-y border-white/10 bg-ink-900/60 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <Titulo
+                eyebrow="Clientes"
+                sub="Operadoras, empresas de torres e fornecedores de tecnologia que contam com a Vantech."
+              >
+                Empresas com as quais trabalhamos
+              </Titulo>
+              <Link href="/clientes" className="btn-ghost self-start md:self-auto">
+                Ver todos os clientes
+              </Link>
+            </div>
+
+            <Reveal>
+              <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                {clientes.map((c) => (
+                  <li
+                    key={c.nome}
+                    className="flex h-32 items-center justify-center rounded-2xl bg-white p-5 sm:h-36"
+                  >
+                    <Image
+                      src={c.logo}
+                      alt={c.nome}
+                      width={c.largura}
+                      height={c.altura}
+                      sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 45vw"
+                      className="max-h-full w-auto max-w-full object-contain"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* GALERIA */}
+        <section id="galeria" className="scroll-mt-20 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5">
+            <Titulo
+              eyebrow="Galeria"
+              sub="Imagens ilustrativas de obras e instalações de telecomunicações."
+            >
+              Infraestrutura em imagens
+            </Titulo>
+
+            <Reveal>
+              <ul className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
+                {galeria.map((f) => (
+                  <li key={f.src}>
+                    <Foto
+                      foto={f}
+                      sizes="(min-width: 768px) 25vw, 50vw"
+                      className="relative aspect-[4/3] w-full overflow-hidden rounded-xl"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* COMO TRABALHAMOS */}
+        <section
+          id="processo"
+          className="relative scroll-mt-20 overflow-hidden border-y border-white/10 bg-[#071634] py-20 md:py-28"
+        >
+          {fotos.processo && (
+            <Foto foto={fotos.processo} sizes="100vw" className="absolute inset-0 opacity-15" />
+          )}
+          <div className="relative mx-auto max-w-6xl px-5">
+            <Titulo eyebrow="Como trabalhamos">Do diagnóstico à entrega</Titulo>
+
+            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
+              <div
+                aria-hidden="true"
+                className="absolute bottom-2 left-5 top-2 w-px bg-white/15 md:bottom-auto md:left-5 md:right-5 md:top-5 md:h-px md:w-auto"
+              />
+              {site.steps.map((s, i) => (
+                <li key={s.title} className="relative pl-16 md:pl-0 md:pt-16">
+                  <span className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full bg-brand text-sm font-bold text-white ring-8 ring-[#071634]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-xl font-bold text-white">{s.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-slate-300">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ATUACAO */}
+        <section id="atuacao" className="scroll-mt-20 py-20 md:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <Titulo
+              eyebrow="Onde atuamos"
+              sub="Localidades informadas pela empresa. A disponibilidade depende do projeto; para outras cidades, fale com a equipe."
+            >
+              Presença em todas as regiões
+            </Titulo>
+
+            <dl className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-ink-800/40">
+              {regioes.map((r) => (
+                <div key={r.nome} className="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:p-6">
+                  <dt className="text-lg font-bold text-white">{r.nome}</dt>
+                  <dd className="text-base leading-relaxed text-slate-300">{r.locais}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* CONTATO */}
+        <section id="contato" className="scroll-mt-20 border-t border-white/10 bg-ink-900/60 py-20 md:py-28">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <Titulo
+                eyebrow="Fale conosco"
+                sub="Conte o que você precisa e a equipe da Vantech avalia o melhor caminho para o seu projeto."
+              >
+                Tem um projeto em mente?
+              </Titulo>
+
+              <dl className="mt-10 space-y-6">
+                <div>
+                  <dt className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+                    Telefone
+                  </dt>
+                  <dd className="mt-1.5 text-lg text-white">
+                    <a href={`tel:+${contatoOficial.whatsapp}`} className="hover:underline">
+                      {contatoOficial.telefone}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+                    Endereço
+                  </dt>
+                  <dd className="mt-1.5 text-lg text-white">{contatoOficial.endereco}</dd>
+                </div>
+              </dl>
+
+              <a
+                href={wa("Olá! Vim pelo site e quero um orçamento.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary mt-10"
+              >
+                Chamar no WhatsApp <Icon name="arrow" />
+              </a>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-ink-800/50 p-6 sm:p-8">
+              <h3 className="text-xl font-bold text-white">Envie uma mensagem</h3>
+              <div className="mt-6">
+                <ContactForm />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* RODAPE */}
+      <footer className="border-t border-white/10 bg-ink-950 py-12">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+          <div>
+            <Image
+              src="/logo-dark.png"
+              alt="Vantech Engenharia"
+              width={900}
+              height={342}
+              className="h-12 w-auto"
+            />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+              Engenharia civil com foco em torres de telecomunicações, redes de energia e obras.
+            </p>
+          </div>
+
+          <nav aria-label="Rodapé">
+            <p className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+              Navegação
+            </p>
+            <ul className="mt-4 space-y-2.5 text-base">
+              <li><a href="#inicio" className="text-slate-300 hover:text-white">Início</a></li>
+              <li><Link href="/servicos" className="text-slate-300 hover:text-white">Serviços</Link></li>
+              <li><Link href="/clientes" className="text-slate-300 hover:text-white">Clientes</Link></li>
+              <li><a href="#sobre" className="text-slate-300 hover:text-white">Sobre</a></li>
+              <li><a href="#contato" className="text-slate-300 hover:text-white">Contato</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+              Serviços
+            </p>
+            <ul className="mt-4 space-y-2.5 text-base text-slate-300">
+              <li>Implantação de sites</li>
+              <li>Reforços e estruturas</li>
+              <li>Elétrica e SPDA</li>
+              <li>Vistorias e laudos</li>
+              <li>Manutenção</li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+              Contato
+            </p>
+            <ul className="mt-4 space-y-2.5 text-base text-slate-300">
+              <li>{contatoOficial.telefone}</li>
+              <li>{contatoOficial.endereco}</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="mx-auto mt-10 max-w-6xl border-t border-white/10 px-5 pt-6 text-sm text-slate-500">
+          © <Year /> {site.legalName}. Todos os direitos reservados.
+        </p>
+      </footer>
+
+      <ChatWidget />
+    </>
+  );
+}
+
+===== app\layout.tsx =====
+import ChatWidget from "@/components/ChatWidget";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { site } from "@/lib/site";
+
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: `${site.name} | Engenharia, Telecom e Infraestrutura`,
+  description: site.description,
+  openGraph: {
+    title: `${site.name} | ${site.tagline}`,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
+    locale: "pt_BR",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = { themeColor: "#070b14" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>{children}        <ChatWidget />
+      </body>
+    </html>
+  );
+}
+
+===== app\globals.css =====
+@import "tailwindcss";
+
+/* Tema Vantech: azul marinho + laranja da logo */
+@theme {
+  --color-ink-950: #050f26;
+  --color-ink-900: #081a3d;
+  --color-ink-800: #0c2559;
+  --color-ink-700: #12327a;
+  --color-brand: #ff6a1a;
+  --color-brand-dark: #e0530a;
+  --color-accent: #1d63d6;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  @apply bg-ink-950 text-slate-300 antialiased;
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.65;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid #ff6a1a;
+  outline-offset: 3px;
+}
+
+/* Degrades que integram a foto ao fundo azul-marinho */
+.fade-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 40%);
+  mask-image: linear-gradient(to right, transparent 0, #000 40%);
+}
+.fade-top {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 35%);
+}
+
+::selection {
+  background: #ff6a1a;
+  color: #ffffff;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow-lg shadow-brand/25 transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3 font-semibold text-white transition hover:border-brand hover:text-brand;
+  }
+  .eyebrow {
+    @apply inline-block rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand;
+  }
+  .card {
+    @apply rounded-2xl border border-white/10 bg-ink-800/60 p-6 transition hover:-translate-y-1 hover:border-brand/50;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900 px-4 py-3 text-white placeholder-slate-500 outline-none transition focus:border-brand;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 3s ease-out infinite;
+  opacity: 0;
+}
+@keyframes ring {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .ring { animation: none; }
+}
+
+===== lib\site.ts =====
+// >>> TROCAR: nome, contatos e números são placeholders <<<
+export const site = {
+  name: "Vantech",
+  legalName: "Vantech Engenharia Ltda.",
+  url: "https://Vantech.com.br",
+  tagline: "Construindo a estrutura que mantém o Brasil conectado.",
+  description:
+    "Engenharia civil, telecomunicações e energia: aquisição de sites, torres, infraestrutura elétrica, manutenção e obras. Atendimento em todo o Brasil.",
+  whatsapp: "5592999999999", // DDI + DDD + número, só dígitos
+  phone: "(92) 99999-9999",
+  email: "contato@Vantech.com.br",
+  address: "Manaus — AM",
+  hours: "Seg a Sex, 08h às 18h",
+
+  nav: [
+    { label: "Serviços", href: "/servicos" },
+    { label: "Como trabalhamos", href: "#processo" },
+    { label: "Sobre", href: "#sobre" },
+    { label: "Atuação", href: "#atuacao" },
+    { label: "Contato", href: "#contato" },
+  ],
+
+  stats: [
+    { value: "10+", label: "anos de experiência" },
+    { value: "500+", label: "sites e obras entregues" },
+    { value: "18", label: "estados atendidos" },
+    { value: "24h", label: "retorno do orçamento" },
+  ],
+
+  services: [
+    { icon: "map", title: "Aquisição de sites", text: "Prospecção, análise e negociação de áreas estratégicas para implantação de infraestrutura." },
+    { icon: "clipboard", title: "Vistorias técnicas", text: "TSSR, SCI, pré-Comar e Comar definitivo, com relatório completo e rastreável." },
+    { icon: "bolt", title: "Infraestrutura elétrica", text: "Obras elétricas em alta e baixa tensão, quadros, aterramento e SPDA." },
+    { icon: "tower", title: "Torres e verticalidades", text: "Construção, montagem e instalação de torres, postes e estruturas verticais." },
+    { icon: "wrench", title: "Preventiva e zeladoria", text: "Manutenção programada, vistorias de auditoria e relatórios fotográficos periódicos." },
+    { icon: "hardhat", title: "Construção civil", text: "Fundações, estruturas, obras e reformas, inclusive condominiais e comerciais." },
+    { icon: "grid", title: "Instalações especializadas", text: "Antenas, lançamento de cabos, ajustes de azimute e adequações de rede." },
+    { icon: "bolt", title: "Redes de energia", text: "Construção de estações e redes de distribuição de energia elétrica." },
+  ],
+
+  steps: [
+    { title: "Diagnóstico", text: "Entendemos o escopo, visitamos o local e levantamos riscos, prazos e requisitos técnicos." },
+    { title: "Projeto e planejamento", text: "Cronograma, equipe, materiais e documentação definidos antes de qualquer obra começar." },
+    { title: "Execução", text: "Equipe própria, normas de segurança em dia e acompanhamento com relatório fotográfico." },
+    { title: "Entrega e pós-obra", text: "Vistoria final, documentação completa e suporte para manutenção preventiva." },
+  ],
+
+  differentials: [
+    { icon: "shield", title: "Segurança em primeiro lugar", text: "Equipe treinada em NR-35 e NR-10, com EPIs, procedimentos e checklists em toda operação." },
+    { icon: "clock", title: "Prazo que se cumpre", text: "Planejamento realista, acompanhamento semanal e comunicação clara durante a obra." },
+    { icon: "camera", title: "Transparência total", text: "Relatórios fotográficos e documentação técnica entregues a cada etapa." },
+    { icon: "users", title: "Equipe qualificada", text: "Engenheiros, técnicos e encarregados com experiência real em campo." },
+  ],
+
+  culture: [
+    { title: "Missão", text: "Entregar soluções de infraestrutura ágeis, seguras e de alto valor para nossos clientes." },
+    { title: "Visão", text: "Ser referência nacional em infraestrutura e telecom, crescendo de forma sustentável." },
+    { title: "Valores", text: "Qualidade, segurança, dinamismo e confiabilidade em tudo que fazemos." },
+  ],
+
+  regions: [
+    { name: "Norte", places: "AM, PA, AP, RO, AC, RR, TO" },
+    { name: "Nordeste", places: "MA, PI, CE, RN, PB, PE, BA" },
+    { name: "Centro-Oeste", places: "DF, MT, MS, GO" },
+    { name: "Sudeste", places: "SP, RJ, MG, ES" },
+    { name: "Sul", places: "PR, SC, RS" },
+  ],
+
+  faq: [
+    { q: "Vocês atendem fora do Amazonas?", a: "Sim. Atuamos em todas as regiões do Brasil, com equipes que se deslocam até o local da obra." },
+    { q: "Como funciona o orçamento?", a: "Você descreve a demanda pelo formulário ou WhatsApp, fazemos o levantamento técnico e retornamos com proposta em até 24 horas úteis." },
+    { q: "Vocês fazem manutenção contínua ou só obras?", a: "Os dois. Além de obras novas, temos contratos de manutenção preventiva e zeladoria com relatórios periódicos." },
+    { q: "Quais documentos e certificações a equipe possui?", a: "Nossa equipe atua com treinamentos de NR-35 (altura) e NR-10 (elétrica) em dia. A documentação completa é enviada junto à proposta." },
+    { q: "Posso contratar só uma etapa, como vistoria?", a: "Pode. Cada serviço pode ser contratado de forma independente ou como parte de um projeto completo." },
+  ],
+};
+
+===== components\Header.tsx =====
+"use client";
+
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Icon } from "./Icons";
+
+type NavItem = { label: string; href: string };
+
+// Menu do topo. Os links com "#" apontam para as seções da home (ids em app/page.tsx);
+// em outras páginas eles viram "/#..." automaticamente.
+const nav: NavItem[] = [
+  { label: "Serviços", href: "/servicos" },
+  { label: "Clientes", href: "/clientes" },
+  { label: "Como trabalhamos", href: "#processo" },
+  { label: "Sobre", href: "#sobre" },
+  { label: "Atuação", href: "#atuacao" },
+  { label: "Contato", href: "#contato" },
+];
+
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Links com "#" funcionam na home; em outras paginas viram "/#...".
+  const link = (href: string) =>
+    href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition ${
+        scrolled || open
+          ? "border-b border-white/10 bg-ink-950/90 backdrop-blur"
+          : ""
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <a
+          href={link("#inicio")}
+          aria-label="Vantech Engenharia - início"
+          className="flex items-center"
+        >
+          <Image
+            src="/logo-dark.png"
+            alt="Vantech Engenharia"
+            width={900}
+            height={342}
+            priority
+            className="h-11 w-auto"
+          />
+        </a>
+
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
+          {nav.map((n) => {
+            const ativo = n.href === pathname;
+            return (
+              <a
+                key={n.href}
+                href={link(n.href)}
+                aria-current={ativo ? "page" : undefined}
+                className={`text-[15px] font-medium underline-offset-8 transition hover:text-white hover:underline ${
+                  ativo ? "text-white underline" : "text-slate-200"
+                }`}
+              >
+                {n.label}
+              </a>
+            );
+          })}
+          <a href={link("#contato")} className="btn-primary !px-5 !py-2.5 text-[15px]">
+            Orçamento
+          </a>
+        </nav>
+
+        <button
+          className="grid h-11 w-11 place-items-center rounded-lg text-white md:hidden"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name={open ? "close" : "menu"} className="h-6 w-6" />
+        </button>
+      </div>
+
+      {open && (
+        <nav
+          className="flex flex-col gap-1 border-t border-white/10 px-5 pb-5 pt-3 md:hidden"
+          aria-label="Menu móvel"
+        >
+          {nav.map((n) => (
+            <a
+              key={n.href}
+              href={link(n.href)}
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-3.5 text-base text-slate-100 hover:bg-white/5"
+            >
+              {n.label}
+            </a>
+          ))}
+          <a
+            href={link("#contato")}
+            onClick={() => setOpen(false)}
+            className="btn-primary mt-2"
+          >
+            Solicitar orçamento
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+===== components\ChatWidget.tsx =====
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Socket } from "socket.io-client";
+
+type Quote = string | null | undefined;
+
+type Msg = {
+  id?: string;
+  from: "visitor" | "agent" | "system";
+  text: string;
+  ts: number;
+  quote?: Quote;
+};
+
+// Vazio = mesma origem (o Next repassa /socket.io para o servidor de chat).
+// Em producao, defina NEXT_PUBLIC_CHAT_URL com a URL publica do chat-server.
+const CHAT_URL = process.env.NEXT_PUBLIC_CHAT_URL || "";
+
+function getSid() {
+  try {
+    let sid = localStorage.getItem("chat_sid");
+    if (!sid) {
+      sid =
+        (crypto.randomUUID?.() ||
+          Math.random().toString(36).slice(2) + Date.now().toString(36)) + "";
+      sid = sid.replace(/[^a-zA-Z0-9-]/g, "").padEnd(16, "0").slice(0, 64);
+      localStorage.setItem("chat_sid", sid);
+    }
+    return sid;
+  } catch {
+    return "anon" + Math.random().toString(36).slice(2).padEnd(16, "0");
+  }
+}
+
+function hhmm(ts: number) {
+  const d = new Date(ts);
+  return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+
+export default function ChatWidget() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [text, setText] = useState("");
+  const [wa, setWa] = useState(true);
+  const [name, setName] = useState("");
+  const [unread, setUnread] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const typingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sockRef = useRef<Socket | null>(null);
+  const openRef = useRef(false);
+  const seenRef = useRef<Set<string>>(new Set());
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    openRef.current = open;
+    if (open) setUnread(0);
+  }, [open]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let socket: Socket | null = null;
+
+    (async () => {
+      const { io } = await import("socket.io-client");
+      if (cancelled) return;
+
+      const opts = { transports: ["polling", "websocket"] as ("polling" | "websocket")[] };
+      socket = CHAT_URL ? io(CHAT_URL, opts) : io(opts);
+      sockRef.current = socket;
+
+      socket.on("connect", () => socket?.emit("join", { sid: getSid() }));
+      socket.on("init", (d: { history: Msg[]; wa: boolean; name?: string }) => {
+        seenRef.current = new Set(
+          (d.history || []).map((x) => x.id).filter(Boolean) as string[],
+        );
+        setMsgs(d.history || []);
+        setWa(d.wa !== false);
+        if (d.name) setName(d.name);
+      });
+      socket.on("session", (d: { name?: string }) => {
+        if (d?.name) setName(d.name);
+      });
+      socket.on("wa_status", (v: boolean) => setWa(Boolean(v)));
+      socket.on("typing", (on: boolean) => {
+        setTyping(Boolean(on));
+        if (typingTimer.current) clearTimeout(typingTimer.current);
+        if (on) {
+          typingTimer.current = setTimeout(() => setTyping(false), 9000);
+        }
+      });
+      socket.on("msg", (m: Msg) => {
+        if (m.id) {
+          if (seenRef.current.has(m.id)) return;
+          seenRef.current.add(m.id);
+        }
+        setMsgs((prev) => [...prev, m]);
+        if (m.from === "agent") {
+          setTyping(false);
+          if (!openRef.current) setUnread((n) => n + 1);
+        }
+      });
+    })();
+
+    return () => {
+      cancelled = true;
+      socket?.disconnect();
+      sockRef.current = null;
+      if (typingTimer.current) clearTimeout(typingTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [msgs, open, typing]);
+
+  function send(e?: React.FormEvent) {
+    e?.preventDefault();
+    const t = text.trim();
+    if (!t || !sockRef.current) return;
+    sockRef.current.emit("send", { text: t });
+    setText("");
+  }
+
+  return (
+    <>
+      {open && (
+        <div
+          className="fixed bottom-24 right-4 z-50 flex h-[32rem] max-h-[calc(100dvh-8rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#081a3d] shadow-2xl"
+          role="dialog"
+          aria-label="Atendimento por chat"
+        >
+          <div className="flex items-center gap-3 bg-gradient-to-r from-[#0a2560] to-[#1450b8] px-4 py-3 text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 font-semibold">
+              V
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold">Atendimento</p>
+              <p className="truncate text-xs text-white/80">
+                {!wa ? "Reconectando..." : typing ? "digitando..." : name ? `Olá, ${name}` : "Online agora"}
+              </p>
+            </div>
+            <button
+              onClick={() => setOpen(false)}
+              aria-label="Fechar chat"
+              className="rounded-full p-1.5 hover:bg-white/10"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            className="flex-1 space-y-2 overflow-y-auto bg-[#06122b] px-3 py-3"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px)",
+              backgroundSize: "16px 16px",
+            }}
+          >
+            {msgs.map((m, i) => {
+              if (m.from === "system") {
+                return (
+                  <p key={i} className="mx-auto max-w-[90%] rounded-lg bg-white/10 px-3 py-1.5 text-center text-xs text-white/70">
+                    {m.text}
+                  </p>
+                );
+              }
+              const mine = m.from === "visitor";
+              return (
+                <div key={i} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+                  <div
+                    className={`max-w-[82%] rounded-2xl px-3 py-2 text-sm shadow ${
+                      mine
+                        ? "rounded-br-sm bg-[#e0530a] text-white"
+                        : "rounded-bl-sm bg-[#14306b] text-white"
+                    }`}
+                  >
+                    {m.quote ? (
+                      <div className="mb-1.5 overflow-hidden rounded-lg border-l-4 border-[#ffb27a] bg-black/25 px-2 py-1 text-xs text-white/75">
+                        <p className="line-clamp-3 whitespace-pre-wrap break-words">{m.quote}</p>
+                      </div>
+                    ) : null}
+                    <p className="whitespace-pre-wrap break-words">{m.text}</p>
+                    <p className="mt-0.5 text-right text-[10px] text-white/50">{hhmm(m.ts)}</p>
+                  </div>
+                </div>
+              );
+            })}
+            {typing && (
+              <div className="flex justify-start">
+                <div className="flex items-center gap-1 rounded-2xl rounded-bl-sm bg-[#14306b] px-3 py-3 shadow">
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/60 [animation-delay:-0.3s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/60 [animation-delay:-0.15s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/60" />
+                </div>
+              </div>
+            )}
+            <div ref={endRef} />
+          </div>
+
+          <form onSubmit={send} className="flex items-center gap-2 border-t border-white/10 bg-[#081a3d] p-3">
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Digite sua mensagem"
+              maxLength={1000}
+              className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/40 outline-none focus:ring-2 focus:ring-[#ff6a1a]/60"
+            />
+            <button
+              type="submit"
+              disabled={!text.trim()}
+              aria-label="Enviar"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ff6a1a] text-white disabled:opacity-40"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      )}
+
+      <button
+        onClick={() => setOpen((v) => !v)}
+        aria-label={open ? "Fechar chat" : "Abrir chat no WhatsApp"}
+        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl transition hover:scale-105"
+      >
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.04 0C5.5 0 .2 5.3.2 11.83c0 2.08.54 4.1 1.57 5.89L0 24l6.43-1.69a11.8 11.8 0 005.6 1.43h.01c6.53 0 11.84-5.3 11.84-11.83 0-3.16-1.23-6.13-3.36-8.43zM12.04 21.7h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.82 1 1.02-3.72-.23-.38a9.84 9.84 0 01-1.51-5.2c0-5.44 4.43-9.87 9.88-9.87 2.63 0 5.1 1.03 6.96 2.9a9.8 9.8 0 012.9 6.98c0 5.45-4.43 9.88-9.8 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+        </svg>
+        {unread > 0 && (
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold">
+            {unread}
+          </span>
+        )}
+      </button>
+    </>
+  );
+}
+
+===== components\ContactForm.tsx =====
+"use client";
+import { useState, type FormEvent } from "react";
+import { site } from "@/lib/site";
+import { Icon } from "./Icons";
+
+const options = [...site.services.map((s) => s.title), "Outro"];
+
+export default function ContactForm() {
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const text = [
+      `Olá! Vim pelo site da ${site.name}.`,
+      `Nome: ${d.nome}`,
+      `Telefone: ${d.telefone}`,
+      `Serviço: ${d.servico}`,
+      `Mensagem: ${d.mensagem}`,
+    ].join("\n");
+    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    setSent(true);
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-white/10 bg-ink-800/60 p-6 sm:p-8">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-sm">
+          <span className="mb-1.5 block text-slate-400">Nome</span>
+          <input name="nome" required autoComplete="name" className="field" placeholder="Seu nome" />
+        </label>
+        <label className="block text-sm">
+          <span className="mb-1.5 block text-slate-400">Telefone / WhatsApp</span>
+          <input name="telefone" required type="tel" autoComplete="tel" className="field" placeholder="(00) 00000-0000" />
+        </label>
+      </div>
+      <label className="block text-sm">
+        <span className="mb-1.5 block text-slate-400">Serviço de interesse</span>
+        <select name="servico" className="field" defaultValue={options[0]}>
+          {options.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block text-sm">
+        <span className="mb-1.5 block text-slate-400">Conte um pouco sobre a demanda</span>
+        <textarea name="mensagem" required rows={4} className="field resize-none" placeholder="Local, prazo, tipo de obra..." />
+      </label>
+      <button type="submit" className="btn-primary w-full">
+        Enviar pelo WhatsApp <Icon name="arrow" />
+      </button>
+      {sent && (
+        <p className="flex items-center gap-2 text-sm text-emerald-400">
+          <Icon name="check" className="h-4 w-4" /> Abrimos o WhatsApp com sua mensagem pronta. É só enviar!
+        </p>
+      )}
+    </form>
+  );
+}
+
+===== components\Foto.tsx =====
+import Image from "next/image";
+import type { FotoInfo } from "@/lib/imagens";
+
+type Props = {
+  foto?: FotoInfo;
+  className?: string; // precisa conter o posicionamento e o tamanho (ex.: "relative h-44 w-full")
+  sizes?: string;
+  priority?: boolean;
+  children?: React.ReactNode; // visual de reserva quando nao ha foto
+};
+
+export default function Foto({
+  foto,
+  className = "relative",
+  sizes = "100vw",
+  priority = false,
+  children,
+}: Props) {
+  if (!foto) return <>{children}</>;
+
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      <Image
+        src={foto.src}
+        alt={foto.alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        loading={priority ? undefined : "lazy"}
+        className="object-cover"
+        style={{ objectPosition: foto.position ?? "center" }}
+      />
+      {foto.ilustrativa && (
+        <span className="absolute bottom-2 right-2 rounded bg-black/60 px-2 py-0.5 text-[11px] text-white/85">
+          Imagem ilustrativa
+        </span>
+      )}
+    </div>
+  );
+}
+
+===== components\HeroSlider.tsx =====
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import Foto from "@/components/Foto";
+import { Icon } from "@/components/Icons";
+import { fotos, fotosServicos, type FotoInfo } from "@/lib/imagens";
+import { contatoOficial } from "@/lib/servicos";
+
+type Slide = {
+  titulo: string;
+  texto: string;
+  foto: FotoInfo | undefined;
+  cta: { label: string; href: string };
+};
+
+const wa = (msg: string) =>
+  `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+// Para trocar os banners, edite esta lista (título, texto, foto e botão de cada um).
+const slides: Slide[] = [
+  {
+    titulo: "Soluções em telecomunicações, energia e infraestrutura",
+    texto: "Da implantação à manutenção: a Vantech cuida de cada etapa da infraestrutura dos sites.",
+    foto: fotos.hero,
+    cta: { label: "Conhecer os serviços", href: "/servicos" },
+  },
+  {
+    titulo: "Implantação de new sites e sites compartilhados",
+    texto: "Construção de sites do terreno à estrutura pronta para receber os equipamentos.",
+    foto: fotosServicos["implantacao-new-sites"],
+    cta: { label: "Ver implantação", href: "/servicos#servicos" },
+  },
+  {
+    titulo: "Manutenção preventiva, corretiva e zeladoria",
+    texto: "Rotina programada e atendimento a falhas para manter os sites em operação.",
+    foto: fotosServicos["manutencao"],
+    cta: { label: "Ver manutenção", href: "/servicos#servicos" },
+  },
+  {
+    titulo: "Vistoria técnica e laudos de SPDA",
+    texto: "Levantamento do local e laudos de proteção contra descargas atmosféricas.",
+    foto: fotosServicos["vistoria-tecnica"],
+    cta: { label: "Ver vistorias", href: "/servicos#servicos" },
+  },
+  {
+    titulo: "Empresas que contam com a Vantech",
+    texto: "Operadoras, empresas de torres e fornecedores de tecnologia em todo o país.",
+    foto: fotos.processo,
+    cta: { label: "Ver clientes", href: "/clientes" },
+  },
+];
+
+const INTERVALO = 6000; // tempo de cada banner, em milissegundos
+
+export default function HeroSlider() {
+  const [atual, setAtual] = useState(0);
+  const [pausado, setPausado] = useState(false);
+  const [reduzir, setReduzir] = useState(false);
+
+  // Respeita quem pediu menos animação no sistema: nesse caso não troca sozinho.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduzir(mq.matches);
+    const onChange = () => setReduzir(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const ir = useCallback((i: number) => {
+    setAtual((i + slides.length) % slides.length);
+  }, []);
+
+  // Troca automática. O "atual" na lista reinicia o tempo quando a pessoa navega à mão.
+  useEffect(() => {
+    if (pausado || reduzir) return;
+    const t = setInterval(() => setAtual((a) => (a + 1) % slides.length), INTERVALO);
+    return () => clearInterval(t);
+  }, [pausado, reduzir, atual]);
+
+  return (
+    <section
+      id="inicio"
+      aria-roledescription="carousel"
+      aria-label="Destaques da Vantech"
+      className="relative overflow-hidden bg-ink-950"
+      onMouseEnter={() => setPausado(true)}
+      onMouseLeave={() => setPausado(false)}
+      onFocusCapture={() => setPausado(true)}
+      onBlurCapture={() => setPausado(false)}
+    >
+      <div
+        className="flex transition-transform duration-700 ease-out motion-reduce:transition-none"
+        style={{ transform: `translateX(-${atual * 100}%)` }}
+      >
+        {slides.map((s, i) => {
+          const Titulo = i === 0 ? "h1" : "h2";
+          return (
+            <div
+              key={s.titulo}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} de ${slides.length}`}
+              inert={i !== atual}
+              className="relative h-[88svh] min-h-[560px] w-full shrink-0 lg:h-[92vh]"
+            >
+              {s.foto && (
+                <Foto
+                  foto={s.foto}
+                  priority={i === 0}
+                  sizes="100vw"
+                  className="absolute inset-0"
+                />
+              )}
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/70 to-ink-950/20"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent"
+                aria-hidden="true"
+              />
+
+              <div className="relative mx-auto flex h-full max-w-6xl items-center px-5 pb-24 pt-20">
+                <div className="max-w-2xl">
+                  <Titulo className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+                    {s.titulo}
+                  </Titulo>
+                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 sm:text-xl">
+                    {s.texto}
+                  </p>
+                  <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                    <Link href={s.cta.href} className="btn-primary">
+                      {s.cta.label} <Icon name="arrow" />
+                    </Link>
+                    <a
+                      href={wa("Olá! Vim pelo site e quero falar sobre um projeto.")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost"
+                    >
+                      Falar com a equipe
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Controles: setas e indicadores */}
+      <div className="absolute inset-x-0 bottom-7 z-10">
+        <div className="mx-auto flex max-w-6xl items-center gap-4 px-5">
+          <button
+            type="button"
+            onClick={() => ir(atual - 1)}
+            aria-label="Banner anterior"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-ink-950/40 text-white backdrop-blur transition hover:bg-white/10"
+          >
+            <Icon name="arrow" className="h-5 w-5 rotate-180" />
+          </button>
+          <button
+            type="button"
+            onClick={() => ir(atual + 1)}
+            aria-label="Próximo banner"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-ink-950/40 text-white backdrop-blur transition hover:bg-white/10"
+          >
+            <Icon name="arrow" className="h-5 w-5" />
+          </button>
+
+          <div className="ml-2 flex items-center gap-2" role="group" aria-label="Escolher banner">
+            {slides.map((s, i) => (
+              <button
+                key={s.titulo}
+                type="button"
+                onClick={() => ir(i)}
+                aria-label={`Ir para o banner ${i + 1}`}
+                aria-current={i === atual ? "true" : undefined}
+                className={`h-2.5 rounded-full transition-all ${
+                  i === atual ? "w-8 bg-brand" : "w-2.5 bg-white/40 hover:bg-white/70"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+===== components\Icons.tsx =====
+const paths: Record<string, string> = {
+  arrow: "M5 12h14M13 6l6 6-6 6",
+  check: "M5 13l4 4L19 7",
+  menu: "M4 7h16M4 12h16M4 17h16",
+  close: "M6 6l12 12M18 6L6 18",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z",
+  mail: "M3 6h18v12H3zM3 7l9 6 9-6",
+  pin: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z",
+  shield: "M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3zM9 12l2 2 4-4",
+  clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
+  users: "M16 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM21 20v-1a4 4 0 00-3-3.9M15 4.1a3.5 3.5 0 010 6.8",
+  camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z",
+  map: "M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",
+  clipboard: "M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4",
+  bolt: "M13 3L5 14h6l-1 7 8-11h-6l1-7z",
+  tower: "M12 3v18M8 21l4-14 4 14M9.5 15h5M10.5 11h3M7.5 6a7 7 0 000 8M16.5 6a7 7 0 010 8",
+  wrench: "M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4",
+  hardhat: "M3 17h18M5 17a7 7 0 0114 0M12 6v5M9 17v-3M15 17v-3",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  chat: "M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-3.8-1L4 20zM9 9c0 3 3 6 6 6l1-2-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2-1.8.2z",
+  plus: "M12 5v14M5 12h14",
+};
+
+export function Icon({ name, className = "h-5 w-5" }: { name: string; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d={paths[name] ?? paths.check} />
+    </svg>
+  );
+}
+
+===== components\Reveal.tsx =====
+"use client";
+import { useEffect, useRef, type ReactNode } from "react";
+
+export default function Reveal({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("in");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} style={{ transitionDelay: `${delay}ms` }} className={`reveal ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+===== components\ServicosExplorer.tsx =====
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { categorias, contatoOficial, servicos, type Servico } from "@/lib/servicos";
+import { fotosServicos } from "@/lib/imagens";
+import Foto from "./Foto";
+import { Icon } from "./Icons";
+
+type IconName = React.ComponentProps<typeof Icon>["name"];
+
+const wa = (msg: string) =>
+  `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+type CardProps = { s: Servico; ativo: boolean; onPick: (id: string) => void };
+
+function CartaoDestaque({ s, ativo, onPick }: CardProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={ativo}
+      aria-controls="detalhe-servico"
+      onClick={() => onPick(s.id)}
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-ink-800/70 text-left shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:border-brand/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+        ativo ? "border-brand" : "border-white/10"
+      }`}
+    >
+      <Foto
+        foto={fotosServicos[s.id]}
+        className="relative h-44 w-full"
+        sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+      >
+        <div className="relative grid h-44 w-full place-items-center overflow-hidden bg-gradient-to-br from-ink-700 via-ink-800 to-ink-900">
+          <div className="bg-grid absolute inset-0 opacity-40" aria-hidden="true" />
+          <Icon name={s.icon as IconName} className="relative h-16 w-16 text-sky-300/80" />
+        </div>
+      </Foto>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="text-xl font-bold text-white">{s.titulo}</h3>
+        <p className="mt-2 flex-1 text-base leading-relaxed text-slate-300">{s.resumo}</p>
+        <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand">
+          Ver detalhes
+          <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-0.5" />
+        </span>
+      </div>
+    </button>
+  );
+}
+
+function CartaoCompacto({ s, ativo, onPick }: CardProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={ativo}
+      aria-controls="detalhe-servico"
+      onClick={() => onPick(s.id)}
+      className={`group flex h-full w-full items-start gap-4 rounded-xl border p-5 text-left transition hover:border-brand/60 hover:bg-ink-800/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+        ativo ? "border-brand bg-ink-800" : "border-white/10 bg-ink-900/60"
+      }`}
+    >
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white/5 text-sky-300">
+        <Icon name={s.icon as IconName} className="h-6 w-6" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-lg font-bold text-white">{s.titulo}</span>
+        <span className="mt-1 line-clamp-2 block text-[15px] leading-relaxed text-slate-300">
+          {s.resumo}
+        </span>
+      </span>
+      <Icon
+        name="arrow"
+        className="mt-1 h-5 w-5 shrink-0 text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-brand"
+      />
+    </button>
+  );
+}
+
+export default function ServicosExplorer() {
+  const [cat, setCat] = useState<string>("todos");
+  const [selId, setSelId] = useState<string>(servicos[0].id);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const userPicked = useRef(false);
+
+  const lista = useMemo(
+    () => (cat === "todos" ? servicos : servicos.filter((s) => s.categoria === cat)),
+    [cat],
+  );
+  const destaques = lista.filter((s) => s.destaque);
+  const compactos = lista.filter((s) => !s.destaque);
+
+  const sel = servicos.find((s) => s.id === selId) ?? servicos[0];
+  const catSel = categorias.find((c) => c.id === sel.categoria);
+  const fotoSel = fotosServicos[sel.id];
+
+  function escolher(id: string) {
+    userPicked.current = true;
+    setSelId(id);
+  }
+
+  // So rola ate o detalhe depois de um clique do usuario.
+  useEffect(() => {
+    if (!userPicked.current) return;
+    detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    detailRef.current?.focus({ preventScroll: true });
+  }, [selId]);
+
+  return (
+    <div>
+      {/* Filtros */}
+      <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filtrar por categoria">
+        {[{ id: "todos", titulo: "Todos" }, ...categorias].map((c) => {
+          const ativo = cat === c.id;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={ativo}
+              onClick={() => setCat(c.id)}
+              className={`min-h-11 rounded-full border px-5 text-[15px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                ativo
+                  ? "border-brand bg-brand text-white"
+                  : "border-white/20 text-slate-200 hover:border-brand hover:text-white"
+              }`}
+            >
+              {c.titulo}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Servicos em destaque */}
+      {destaques.length > 0 && (
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {destaques.map((s) => (
+            <li key={s.id}>
+              <CartaoDestaque s={s} ativo={s.id === sel.id} onPick={escolher} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Demais servicos */}
+      {compactos.length > 0 && (
+        <ul className={`${destaques.length ? "mt-6" : "mt-10"} grid gap-4 md:grid-cols-2`}>
+          {compactos.map((s) => (
+            <li key={s.id}>
+              <CartaoCompacto s={s} ativo={s.id === sel.id} onPick={escolher} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Detalhe */}
+      <div
+        id="detalhe-servico"
+        ref={detailRef}
+        tabIndex={-1}
+        aria-live="polite"
+        className="mt-14 scroll-mt-24 rounded-3xl border border-white/10 bg-ink-800/70 p-6 outline-none sm:p-10"
+      >
+        <p className="text-sm font-semibold uppercase tracking-widest text-brand">
+          {catSel?.titulo}
+        </p>
+        <h3 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{sel.titulo}</h3>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">{sel.resumo}</p>
+
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            {fotoSel && (
+              <Foto
+                foto={fotoSel}
+                className="relative mb-8 aspect-[16/9] w-full rounded-2xl"
+                sizes="(min-width: 1024px) 560px, 100vw"
+              />
+            )}
+
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+              O que a Vantech informa
+            </h4>
+            <ul className="mt-4 space-y-3">
+              {sel.informado.map((t) => (
+                <li key={t} className="flex gap-3 text-base text-slate-100 sm:text-[17px]">
+                  <Icon name="check" className="mt-1 h-5 w-5 shrink-0 text-brand" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h4 className="mt-10 text-sm font-semibold uppercase tracking-wider text-slate-400">
+              Como funciona (explicação geral)
+            </h4>
+            <p className="mt-4 max-w-prose text-base leading-relaxed text-slate-300 sm:text-[17px]">
+              {sel.explicacao}
+            </p>
+          </div>
+
+          <div className="space-y-8 rounded-2xl border border-white/10 bg-ink-900/60 p-6 sm:p-8">
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+                Aplicações típicas
+              </h4>
+              <ul className="mt-4 space-y-3">
+                {sel.aplicacoes.map((t) => (
+                  <li key={t} className="flex gap-3 text-base text-slate-200">
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
+                Benefícios
+              </h4>
+              <ul className="mt-4 space-y-3">
+                {sel.beneficios.map((t) => (
+                  <li key={t} className="flex gap-3 text-base text-slate-200">
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {sel.confirmar && (
+          <p className="mt-10 border-l-4 border-brand bg-white/5 py-3 pl-4 pr-4 text-[15px] text-slate-300">
+            O escopo e as condições deste serviço dependem da avaliação técnica de cada projeto.
+          </p>
+        )}
+
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={wa(`Olá! Vim pelo site e quero um orçamento de: ${sel.titulo}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+          >
+            Pedir orçamento deste serviço <Icon name="arrow" />
+          </a>
+          <Link href="/#contato" className="btn-ghost">
+            Falar com a equipe
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+===== components\TowerArt.tsx =====
+export default function TowerArt() {
+  const top = 40;
+  const bottom = 470;
+  const levels = [top, 100, 165, 230, 295, 360, 420, bottom];
+  const hw = (y: number) => 6 + ((y - top) * 84) / (bottom - top);
+
+  return (
+    <svg viewBox="0 0 400 500" className="h-full w-full" role="img" aria-label="Torre de telecomunicações">
+      <g className="stroke-brand" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {[0, 1, 2].map((i) => (
+          <circle key={i} cx="200" cy={top} r="22" strokeWidth="1.5" className="ring" style={{ animationDelay: `${i}s` }} />
+        ))}
+        <line x1={200 - hw(top)} y1={top} x2={200 - hw(bottom)} y2={bottom} />
+        <line x1={200 + hw(top)} y1={top} x2={200 + hw(bottom)} y2={bottom} />
+        {levels.slice(1).map((y, i) => {
+          const y0 = levels[i];
+          return (
+            <g key={y} opacity="0.9">
+              <line x1={200 - hw(y)} y1={y} x2={200 + hw(y)} y2={y} />
+              <line x1={200 - hw(y0)} y1={y0} x2={200 + hw(y)} y2={y} />
+              <line x1={200 + hw(y0)} y1={y0} x2={200 - hw(y)} y2={y} />
+            </g>
+          );
+        })}
+        <circle cx="200" cy={top} r="5" className="fill-brand" />
+        <line x1="60" y1={bottom + 8} x2="340" y2={bottom + 8} className="stroke-white/20" />
+      </g>
+    </svg>
+  );
+}
+
+===== components\Year.tsx =====
+"use client";
+import { useEffect, useState } from "react";
+
+export default function Year() {
+  const [y, setY] = useState(2026);
+  useEffect(() => setY(new Date().getFullYear()), []);
+  return <>{y}</>;
+}
+
+===== app\servicos\page.tsx =====
+import type { Metadata } from "next";
+import Link from "next/link";
+import Header from "@/components/Header";
+import Reveal from "@/components/Reveal";
+import ServicosExplorer from "@/components/ServicosExplorer";
+import ChatWidget from "@/components/ChatWidget";
+import Year from "@/components/Year";
+import { Icon } from "@/components/Icons";
+import { site } from "@/lib/site";
+import { regioes } from "@/lib/servicos";
+
+type IconName = React.ComponentProps<typeof Icon>["name"];
+
+export const metadata: Metadata = {
+  title: "Serviços | Vantech Engenharia",
+  description:
+    "Serviços de engenharia para telecomunicações, energia e infraestrutura: aquisição de sites, vistorias, obras civis e elétricas, instalações e manutenção preventiva.",
+};
+
+const wa = (msg: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+const pilares = [
+  {
+    icon: "tower",
+    titulo: "Telecomunicações",
+    texto:
+      "Torres, antenas, cabeamento e a infraestrutura que mantém as redes de comunicação funcionando.",
+  },
+  {
+    icon: "bolt",
+    titulo: "Energia",
+    texto:
+      "Redes e estações de energia, com obras elétricas de alta e baixa tensão e aterramento.",
+  },
+  {
+    icon: "hardhat",
+    titulo: "Infraestrutura",
+    texto:
+      "Obras civis, fundações e estruturas verticais, da escolha do local à manutenção.",
+  },
+];
+
+export default function ServicosPage() {
+  return (
+    <>
+      <Header />
+
+      <main>
+        {/* HERO */}
+        <section className="bg-grid relative overflow-hidden pb-16 pt-32 md:pb-20 md:pt-40">
+          <div className="pointer-events-none absolute -top-40 right-0 h-[480px] w-[480px] rounded-full bg-brand/10 blur-3xl" />
+          <div className="relative mx-auto max-w-6xl px-5">
+            <span className="eyebrow">Serviços</span>
+            <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl">
+              Soluções em <span className="text-brand">telecomunicações, energia e infraestrutura</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg text-slate-400">
+              Do local escolhido à manutenção: veja o que a Vantech faz em cada etapa de um projeto
+              e como cada serviço funciona.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#servicos" className="btn-primary">
+                Conhecer os serviços <Icon name="arrow" />
+              </a>
+              <a
+                href={wa("Olá! Vim pelo site e quero falar sobre um projeto.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+              >
+                Falar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* VISAO GERAL */}
+        <section className="border-y border-white/10 bg-ink-900/60 py-16">
+          <div className="mx-auto max-w-6xl px-5">
+            <Reveal>
+              <div className="max-w-3xl">
+                <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                  Engenharia que sustenta a infraestrutura
+                </h2>
+                <p className="mt-4 text-lg text-slate-400">
+                  A Vantech é uma empresa de engenharia civil com foco na construção e manutenção de
+                  torres de telecomunicações, e também atua em redes de energia e obras. Ela não é
+                  uma operadora: trabalha na estrutura por trás das redes, apoiando quem precisa
+                  implantar, ampliar ou manter esses locais.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {pilares.map((p, i) => (
+                <Reveal key={p.titulo} delay={i * 80}>
+                  <div className="card h-full">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-sky-300">
+                      <Icon name={p.icon as IconName} className="h-6 w-6" />
+                    </span>
+                    <h3 className="mt-4 text-lg font-bold text-white">{p.titulo}</h3>
+                    <p className="mt-2 text-sm text-slate-400">{p.texto}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SERVICOS */}
+        <section id="servicos" className="scroll-mt-20 py-20">
+          <div className="mx-auto max-w-6xl px-5">
+            <span className="eyebrow">O que fazemos</span>
+            <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
+              Escolha um serviço para ver os detalhes
+            </h2>
+            <p className="mt-4 max-w-2xl text-slate-400">
+              Filtre por área e clique em um cartão. Cada serviço mostra o que a empresa informa,
+              uma explicação geral de como ele funciona, aplicações e benefícios.
+            </p>
+            <div className="mt-10">
+              <ServicosExplorer />
+            </div>
+          </div>
+        </section>
+
+        {/* COMO TRABALHAMOS */}
+        <section className="border-y border-white/10 bg-ink-900/60 py-20">
+          <div className="mx-auto max-w-6xl px-5">
+            <span className="eyebrow">Como trabalhamos</span>
+            <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">Do diagnóstico à entrega</h2>
+            <ol className="mt-10 grid gap-4 md:grid-cols-4">
+              {site.steps.map((s, i) => (
+                <li key={s.title}>
+                  <Reveal delay={i * 80}>
+                    <div className="card h-full">
+                      <span className="text-3xl font-extrabold text-brand">{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="mt-3 font-bold text-white">{s.title}</h3>
+                      <p className="mt-2 text-sm text-slate-400">{s.text}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ATUACAO */}
+        <section className="py-20">
+          <div className="mx-auto max-w-6xl px-5">
+            <span className="eyebrow">Onde atuamos</span>
+            <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">Presença em todas as regiões</h2>
+            <p className="mt-4 max-w-2xl text-slate-400">
+              Localidades informadas pela empresa. Para outras cidades, fale com a equipe.
+            </p>
+            <dl className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {regioes.map((r) => (
+                <div key={r.nome} className="card">
+                  <dt className="font-bold text-white">{r.nome}</dt>
+                  <dd className="mt-2 text-sm text-slate-400">{r.locais}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="pb-24">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="rounded-3xl bg-gradient-to-br from-ink-700 to-ink-900 p-8 text-center sm:p-12">
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                Tem um projeto em mente?
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-slate-300">
+                Conte o que você precisa e a equipe da Vantech avalia o melhor caminho.
+              </p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <a
+                  href={wa("Olá! Vim pelo site e quero um orçamento.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  Chamar no WhatsApp <Icon name="arrow" />
+                </a>
+                <Link href="/#contato" className="btn-ghost">
+                  Ir para o formulário
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-ink-950 py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 text-sm text-slate-500 sm:flex-row">
+          <p>
+            © <Year /> {site.legalName}. Todos os direitos reservados.
+          </p>
+          <Link href="/" className="hover:text-white">
+            Voltar ao início
+          </Link>
+        </div>
+      </footer>
+
+      <ChatWidget />
+    </>
+  );
+}

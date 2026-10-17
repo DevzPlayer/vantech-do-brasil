@@ -22,6 +22,7 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progresso, setProgresso] = useState(0);
 
   // Links com "#" funcionam na home; em outras paginas viram "/#...".
   const link = (href: string) =>
@@ -34,7 +35,11 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgresso(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -72,8 +77,8 @@ export default function Header() {
                 key={n.href}
                 href={link(n.href)}
                 aria-current={ativo ? "page" : undefined}
-                className={`text-[15px] font-medium underline-offset-8 transition hover:text-white hover:underline ${
-                  ativo ? "text-white underline" : "text-slate-200"
+                className={`link-anim py-1 text-[15px] font-medium transition hover:text-white ${
+                  ativo ? "text-white" : "text-slate-200"
                 }`}
               >
                 {n.label}
@@ -95,6 +100,12 @@ export default function Header() {
         </button>
       </div>
 
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-to-r from-brand to-[#ffb066] transition-opacity"
+        style={{ transform: `scaleX(${progresso})`, opacity: scrolled ? 1 : 0 }}
+      />
+
       {open && (
         <nav
           className="flex flex-col gap-1 border-t border-white/10 px-5 pb-5 pt-3 md:hidden"
@@ -105,7 +116,7 @@ export default function Header() {
               key={n.href}
               href={link(n.href)}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-3.5 text-base text-slate-100 hover:bg-white/5"
+              className="rounded-lg px-3 py-3.5 text-base text-slate-100 transition hover:translate-x-1 hover:bg-white/5 hover:text-brand"
             >
               {n.label}
             </a>
