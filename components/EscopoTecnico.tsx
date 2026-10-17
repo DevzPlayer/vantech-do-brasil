@@ -173,13 +173,13 @@ export default function EscopoTecnico() {
   const aba = ABAS.find((a) => a.id === id) ?? ABAS[0];
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[18rem_1fr] lg:gap-10">
+    <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-10">
       {/* Abas */}
       <div
         role="tablist"
         aria-label="Escopo técnico"
         aria-orientation="vertical"
-        className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"
+        className="-mx-5 flex min-w-0 snap-x gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
       >
         {ABAS.map((a) => {
           const ativo = a.id === id;
@@ -192,7 +192,7 @@ export default function EscopoTecnico() {
               aria-controls={`painel-${a.id}`}
               type="button"
               onClick={() => setId(a.id)}
-              className={`group flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3.5 text-left text-[15px] font-semibold transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:shrink ${
+              className={`group flex shrink-0 snap-start items-center gap-3 rounded-xl border px-3.5 py-3 text-left text-sm font-semibold sm:px-4 sm:py-3.5 sm:text-[15px] transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:shrink ${
                 ativo
                   ? "border-brand bg-brand text-white shadow-lg shadow-brand/30"
                   : "border-white/10 bg-ink-800/40 text-slate-200 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-ink-800 lg:hover:translate-x-1 lg:hover:translate-y-0"
@@ -217,27 +217,27 @@ export default function EscopoTecnico() {
         role="tabpanel"
         id={`painel-${aba.id}`}
         aria-labelledby={`aba-${aba.id}`}
-        className="animate-[subir_0.5s_ease-out_both] rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800/70 to-ink-900/80 p-6 sm:p-8"
+        className="min-w-0 animate-[subir_0.5s_ease-out_both] rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800/70 to-ink-900/80 p-5 sm:p-8"
       >
         <div className="flex items-start gap-4">
-          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand/15 text-brand">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-brand sm:h-14 sm:w-14">
             <Icon name={aba.icon} className="h-7 w-7" />
           </span>
           <div>
-            <h3 className="text-2xl font-bold text-white">{aba.rotulo}</h3>
+            <h3 className="text-xl font-bold leading-snug text-white sm:text-2xl">{aba.rotulo}</h3>
             <p className="mt-1 text-base text-slate-300">{aba.resumo}</p>
           </div>
         </div>
 
         <div
-          className={`mt-8 grid gap-6 ${aba.grupos.length > 1 ? "md:grid-cols-2" : ""} ${
+          className={`mt-6 grid gap-4 sm:mt-8 sm:gap-6 ${aba.grupos.length > 1 ? "md:grid-cols-2" : ""} ${
             aba.grupos.length > 2 ? "xl:grid-cols-3" : ""
           }`}
         >
           {aba.grupos.map((g, gi) => (
             <div
               key={g.titulo ?? gi}
-              className="rounded-xl border border-white/10 bg-ink-950/40 p-5 transition duration-300 hover:border-brand/40"
+              className="min-w-0 rounded-xl border border-white/10 bg-ink-950/40 p-4 transition duration-300 hover:border-brand/40 sm:p-5"
             >
               {g.titulo && (
                 <h4 className="text-sm font-semibold uppercase tracking-widest text-brand">
@@ -249,7 +249,7 @@ export default function EscopoTecnico() {
                   <li
                     key={t}
                     style={{ animationDelay: `${i * 40}ms` }}
-                    className="flex animate-[subir_0.5s_ease-out_both] items-start gap-3 text-base leading-relaxed text-slate-200"
+                    className="flex animate-[subir_0.5s_ease-out_both] items-start gap-3 break-words text-[15px] leading-relaxed text-slate-200 sm:text-base"
                   >
                     <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand" />
                     {t}

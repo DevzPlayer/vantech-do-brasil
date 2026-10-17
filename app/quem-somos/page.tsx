@@ -83,10 +83,10 @@ function Titulo({
   return (
     <div className={`max-w-3xl ${centro ? "mx-auto text-center" : ""}`}>
       <span className="eyebrow">{eyebrow}</span>
-      <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.6rem]">
+      <h2 className="mt-4 text-balance break-words text-[1.75rem] font-bold leading-tight text-white sm:mt-5 sm:text-4xl lg:text-[2.6rem]">
         {children}
       </h2>
-      {sub && <p className="mt-5 text-lg leading-relaxed text-slate-300">{sub}</p>}
+      {sub && <p className="mt-4 text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">{sub}</p>}
     </div>
   );
 }
@@ -98,9 +98,9 @@ export default function QuemSomosPage() {
     <>
       <Header />
 
-      <main>
+      <main className="overflow-x-clip">
         {/* HERO */}
-        <section className="relative isolate overflow-hidden bg-ink-950 pb-20 pt-32 md:pb-28 md:pt-44">
+        <section className="relative isolate overflow-hidden bg-ink-950 pb-16 pt-28 sm:pb-20 sm:pt-32 md:pb-28 md:pt-44">
           {fotoHero && (
             <Foto
               foto={fotoHero}
@@ -134,15 +134,15 @@ export default function QuemSomosPage() {
             <span className="eyebrow mt-6 animate-[subir_0.8s_0.05s_ease-out_both]">
               Desde 2007
             </span>
-            <h1 className="mt-5 max-w-3xl animate-[subir_0.8s_0.15s_ease-out_both] text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Mais de uma década construindo a estrutura que mantém o Brasil{" "}
+            <h1 className="mt-5 max-w-3xl animate-[subir_0.8s_0.15s_ease-out_both] text-balance break-words text-[2rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+              Construindo a estrutura que mantém o Brasil{" "}
               <span className="texto-brand">conectado</span>
             </h1>
-            <p className="mt-6 max-w-2xl animate-[subir_0.8s_0.25s_ease-out_both] text-lg leading-relaxed text-slate-200 sm:text-xl">
+            <p className="mt-5 max-w-2xl animate-[subir_0.8s_0.25s_ease-out_both] text-base leading-relaxed text-slate-200 sm:mt-6 sm:text-lg md:text-xl">
               Construção e obras civis, manutenção preventiva e corretiva de torres de
               telecomunicação, e agora também obras e reformas condominiais.
             </p>
-            <div className="mt-9 flex animate-[subir_0.8s_0.35s_ease-out_both] flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex animate-[subir_0.8s_0.35s_ease-out_both] flex-col gap-3 sm:mt-9 sm:flex-row">
               <Link href="/servicos" className="btn-primary">
                 Ver serviços <Icon name="arrow" />
               </Link>
@@ -159,11 +159,11 @@ export default function QuemSomosPage() {
         </section>
 
         {/* APRESENTACAO + NUMEROS */}
-        <section className="relative overflow-hidden py-20 md:py-28">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2 lg:gap-16">
+        <section className="relative overflow-hidden py-14 sm:py-20 md:py-28">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:gap-12 lg:grid-cols-2 lg:gap-16">
             <Reveal variant="left">
               <Titulo eyebrow="Quem somos">Engenharia que sustenta a infraestrutura</Titulo>
-              <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-slate-300">
+              <div className="mt-5 max-w-xl space-y-4 text-base leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
                 <p>
                   A Vantech do Brasil atua no mercado desde 2007 e é uma empresa especializada no
                   ramo de Construção e Obras Civis, além de Manutenções Preventivas e Corretivas
@@ -177,16 +177,16 @@ export default function QuemSomosPage() {
             </Reveal>
 
             <Reveal variant="right" delay={100}>
-              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1 xl:grid-cols-3">
                 {numeros.map((n) => (
                   <div
                     key={n.rotulo}
-                    className="group rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800/70 to-ink-900/80 p-6 text-center transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-2xl hover:shadow-brand/15"
+                    className="group rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800/70 to-ink-900/80 flex items-center gap-5 p-5 text-left transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-2xl hover:shadow-brand/15 sm:block sm:p-6 sm:text-center lg:flex lg:text-left xl:block xl:text-center"
                   >
-                    <p className="texto-brand text-4xl font-extrabold sm:text-5xl tracking-tight transition duration-300 group-hover:scale-110">
+                    <p className="texto-brand w-28 shrink-0 text-4xl font-extrabold tracking-tight transition duration-300 group-hover:scale-110 sm:w-auto xl:text-5xl">
                       {n.valor}
                     </p>
-                    <p className="mt-2 text-sm font-medium leading-snug text-slate-300">{n.rotulo}</p>
+                    <p className="text-sm font-medium leading-snug text-slate-300 sm:mt-2 lg:mt-0 xl:mt-2">{n.rotulo}</p>
                   </div>
                 ))}
               </div>
@@ -195,7 +195,7 @@ export default function QuemSomosPage() {
         </section>
 
         {/* MISSAO / VISAO / VALORES */}
-        <section className="relative overflow-hidden border-y border-white/10 bg-ink-900/60 py-20 md:py-28">
+        <section className="relative overflow-hidden border-y border-white/10 bg-ink-900/60 py-14 sm:py-20 md:py-28">
           <div className="bg-grid absolute inset-0 opacity-40" aria-hidden="true" />
           <div className="relative mx-auto max-w-6xl px-5">
             <Reveal>
@@ -203,14 +203,14 @@ export default function QuemSomosPage() {
                 Missão, visão e valores
               </Titulo>
             </Reveal>
-            <div className="mt-12 grid auto-rows-fr gap-5 md:grid-cols-3">
+            <div className="mt-10 grid auto-rows-fr gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-3">
               {identidade.map((x, i) => (
                 <Reveal key={x.titulo} delay={i * 100} className="h-full">
-                  <div className="group h-full rounded-2xl border border-white/10 bg-ink-900/80 p-8 transition duration-300 hover:-translate-y-2 hover:border-accent/60 hover:bg-ink-800 hover:shadow-2xl hover:shadow-accent/20">
+                  <div className="group h-full rounded-2xl border border-white/10 bg-ink-900/80 p-6 transition duration-300 hover:-translate-y-2 hover:border-accent/60 sm:p-8 hover:bg-ink-800 hover:shadow-2xl hover:shadow-accent/20">
                     <span className="grid h-16 w-16 place-items-center rounded-2xl bg-accent/20 text-sky-300 transition duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
                       <Icon name={x.icon} className="h-8 w-8" />
                     </span>
-                    <h3 className="mt-7 text-2xl font-bold text-white">{x.titulo}</h3>
+                    <h3 className="mt-6 text-xl font-bold text-white sm:mt-7 sm:text-2xl">{x.titulo}</h3>
                     <p className="mt-3 text-base leading-relaxed text-slate-300">{x.texto}</p>
                   </div>
                 </Reveal>
@@ -220,7 +220,7 @@ export default function QuemSomosPage() {
         </section>
 
         {/* ESCOPO TECNICO */}
-        <section className="py-20 md:py-28">
+        <section className="py-14 sm:py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
               <Titulo
@@ -237,11 +237,11 @@ export default function QuemSomosPage() {
         </section>
 
         {/* ATUACAO */}
-        <section className="relative overflow-hidden border-y border-white/10 bg-[#071634] py-20 md:py-28">
+        <section className="relative overflow-hidden border-y border-white/10 bg-[#071634] py-14 sm:py-20 md:py-28">
           {fotos.contato && (
             <Foto foto={fotos.contato} sizes="100vw" className="absolute inset-0 opacity-10" />
           )}
-          <div className="relative mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="relative mx-auto grid max-w-6xl gap-10 px-5 sm:gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <Reveal variant="left">
               <Titulo
                 eyebrow="Atuação"
@@ -249,11 +249,11 @@ export default function QuemSomosPage() {
               >
                 Presença em todas as regiões
               </Titulo>
-              <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Regiões">
+              <ul className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-2.5" aria-label="Regiões">
                 {regioesAtuacao.map((r) => (
                   <li
                     key={r}
-                    className="rounded-full border border-white/15 bg-ink-950/40 px-4 py-2 text-[15px] font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand"
+                    className="rounded-full border border-white/15 bg-ink-950/40 px-3.5 py-2 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 sm:px-4 sm:text-[15px] hover:border-brand hover:text-brand"
                   >
                     {r}
                   </li>
@@ -262,11 +262,11 @@ export default function QuemSomosPage() {
             </Reveal>
 
             <Reveal variant="right" delay={100}>
-              <div className="rounded-2xl border border-white/10 bg-ink-950/50 p-6 backdrop-blur sm:p-8">
+              <div className="rounded-2xl border border-white/10 bg-ink-950/50 p-5 backdrop-blur sm:p-8">
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-brand">
                   Bases principais
                 </h3>
-                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-5 grid gap-3 min-[420px]:grid-cols-2">
                   {basesPrincipais.map((b) => (
                     <li
                       key={b}
@@ -289,7 +289,7 @@ export default function QuemSomosPage() {
         </section>
 
         {/* CLIENTES */}
-        <section className="py-20 md:py-24">
+        <section className="py-14 sm:py-20 md:py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
               <Titulo eyebrow="Clientes" centro>
@@ -297,13 +297,13 @@ export default function QuemSomosPage() {
               </Titulo>
             </Reveal>
           </div>
-          <div className="marquee mt-12">
+          <div className="marquee mt-10 sm:mt-12">
             <ul className="marquee-track" aria-label="Logos de clientes">
               {[...clientes, ...clientes].map((c, i) => (
                 <li
                   key={`${c.nome}-${i}`}
                   aria-hidden={i >= clientes.length ? true : undefined}
-                  className="logo-card flex h-28 w-52 shrink-0 items-center justify-center rounded-2xl bg-white p-5 sm:h-32 sm:w-60"
+                  className="logo-card flex h-24 w-44 shrink-0 items-center justify-center rounded-2xl bg-white p-5 sm:h-32 sm:w-60"
                 >
                   <Image
                     src={c.logo}
@@ -321,14 +321,14 @@ export default function QuemSomosPage() {
 
         {/* GALERIA */}
         {galeria.length >= 3 && (
-          <section className="pb-20 md:pb-28">
+          <section className="pb-14 sm:pb-20 md:pb-28">
             <div className="mx-auto max-w-6xl px-5">
               <Reveal>
                 <Titulo eyebrow="Em campo" sub="Imagens ilustrativas de obras e instalações.">
                   Nosso trabalho em imagens
                 </Titulo>
               </Reveal>
-              <ul className="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 md:auto-rows-[14rem] md:grid-cols-4 [grid-auto-flow:dense]">
+              <ul className="mt-10 grid auto-rows-[9.5rem] grid-cols-2 gap-2.5 sm:mt-12 sm:auto-rows-[11rem] sm:gap-3 md:auto-rows-[14rem] md:grid-cols-4 [grid-auto-flow:dense]">
                 {galeria.slice(0, 4).map((f, i) => (
                   <li
                     key={f.src}
@@ -351,7 +351,7 @@ export default function QuemSomosPage() {
         )}
 
         {/* CHAMADA */}
-        <section className="relative overflow-hidden py-20 md:py-24">
+        <section className="relative overflow-hidden py-14 sm:py-20 md:py-24">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-r from-ink-900 via-ink-800/80 to-ink-900"
@@ -363,23 +363,23 @@ export default function QuemSomosPage() {
           <Reveal className="relative mx-auto max-w-6xl px-5">
             <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
-                <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">
+                <h2 className="text-balance text-[1.75rem] font-extrabold leading-tight text-white sm:text-4xl">
                   Vamos conversar sobre o seu <span className="texto-brand">projeto</span>?
                 </h2>
-                <p className="mt-4 text-lg text-slate-200">
+                <p className="mt-3 text-base text-slate-200 sm:mt-4 sm:text-lg">
                   Conte o que você precisa e a equipe da Vantech avalia o melhor caminho.
                 </p>
               </div>
-              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
                 <a
                   href={wa("Olá! Vim pelo site e quero um orçamento.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary !px-8 !py-4 text-lg"
+                  className="btn-primary !px-6 !py-3.5 text-base sm:!px-8 sm:!py-4 sm:text-lg"
                 >
                   Chamar no WhatsApp <Icon name="arrow" />
                 </a>
-                <Link href="/#contato" className="btn-ghost !px-8 !py-4 text-lg">
+                <Link href="/#contato" className="btn-ghost !px-6 !py-3.5 text-base sm:!px-8 sm:!py-4 sm:text-lg">
                   Enviar mensagem
                 </Link>
               </div>
