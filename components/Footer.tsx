@@ -32,7 +32,7 @@ export default function Footer() {
               ["/", "Início"],
               ["/servicos", "Serviços"],
               ["/clientes", "Clientes"],
-              ["/#sobre", "Sobre"],
+              ["/quem-somos", "Quem somos"],
               ["/#contato", "Contato"],
             ].map(([href, label]) => (
               <li key={href}>
