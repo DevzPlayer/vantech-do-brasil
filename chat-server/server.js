@@ -54,7 +54,7 @@ for (const method of ["log", "info", "warn", "error"]) {
 const PORT = Number(process.env.PORT || 3001);
 
 const ORIGINS = (process.env.ALLOWED_ORIGINS ||
-  "http://localhost:3000")
+  "http://localhost:6600,http://localhost:3000")
   .split(",")
   .map((value) => value.trim())
   .filter(Boolean);
@@ -517,24 +517,20 @@ async function activate(session, name) {
 
   const body = pending.join("\n");
 
-  if (body) {
-    botSay(
-      session,
-      `Prazer, ${name}! Já passei sua mensagem para a equipe. Em instantes alguém responde por aqui.`,
-    );
-  } else {
-    botSay(
-      session,
-      `Prazer, ${name}! Já avisei a equipe. Pode escrever sua dúvida por aqui que responderemos em instantes.`,
-    );
-  }
-
+  // So confirma ao visitante depois que a equipe realmente recebeu.
   try {
     await sendToAgents(session, body, "new");
-  } catch (error) {
-    systemSay(
+
+    botSay(
       session,
-      "Sua conversa foi registrada, mas a equipe está temporariamente indisponível. Tente novamente em instantes.",
+      body
+        ? `Prazer, ${name}! Já passei sua mensagem para a equipe. Em instantes alguém responde por aqui.`
+        : `Prazer, ${name}! Já avisei a equipe. Pode escrever sua dúvida por aqui que responderemos em instantes.`,
+    );
+  } catch (error) {
+    botSay(
+      session,
+      `Prazer, ${name}! Sua conversa foi registrada, mas a equipe está temporariamente indisponível por aqui. Se for urgente, use o botão do WhatsApp.`,
     );
 
     log.error(
