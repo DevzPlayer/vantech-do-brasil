@@ -5,21 +5,19 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Foto from "@/components/Foto";
-import ChatWidget from "@/components/ChatWidget";
 import EscopoTecnico from "@/components/EscopoTecnico";
 import { Icon } from "@/components/Icons";
 import { fotos, fotosServicos, type FotoInfo } from "@/lib/imagens";
-import { contatoOficial } from "@/lib/servicos";
+import { waLink as wa } from "@/lib/site";
 import { clientes } from "@/lib/clientes";
 
 export const metadata: Metadata = {
   title: "Quem somos | Vantech Engenharia",
   description:
     "A Vantech do Brasil atua desde 2007 em construção e obras civis e na manutenção preventiva e corretiva de torres de telecomunicação.",
+  alternates: { canonical: "/quem-somos" },
 };
 
-const wa = (msg: string) =>
-  `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 /* Textos conforme o portfolio da empresa (2024, rev. 02). */
 const numeros = [
@@ -389,7 +387,6 @@ export default function QuemSomosPage() {
       </main>
 
       <Footer />
-      <ChatWidget />
     </>
   );
 }

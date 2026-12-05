@@ -6,11 +6,10 @@ import HeroSlider from "@/components/HeroSlider";
 import Reveal from "@/components/Reveal";
 import Foto from "@/components/Foto";
 import ContactForm from "@/components/ContactForm";
-import ChatWidget from "@/components/ChatWidget";
 import Footer from "@/components/Footer";
 import GlowCard from "@/components/GlowCard";
 import { Icon } from "@/components/Icons";
-import { site } from "@/lib/site";
+import { site, waLink as wa } from "@/lib/site";
 import { fotos, fotosServicos, type FotoInfo } from "@/lib/imagens";
 import { servicos, regioes, contatoOficial } from "@/lib/servicos";
 import { clientes } from "@/lib/clientes";
@@ -21,10 +20,9 @@ export const metadata: Metadata = {
   title: "Vantech Engenharia | Telecomunicações, energia e infraestrutura",
   description:
     "Engenharia civil com foco na construção e manutenção de torres de telecomunicações, redes de energia e obras. Implantação de sites, reforços, vistorias, laudos de SPDA e manutenção.",
+  alternates: { canonical: "/" },
 };
 
-const wa = (msg: string) =>
-  `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 const pilares = [
   {
@@ -452,8 +450,6 @@ export default function Home() {
       </main>
 
       <Footer />
-
-      <ChatWidget />
     </>
   );
 }

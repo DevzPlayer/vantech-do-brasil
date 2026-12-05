@@ -1,7 +1,9 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Socket } from "socket.io-client";
+import { waLink } from "@/lib/site";
 
 type Quote = string | null | undefined;
 
@@ -38,8 +40,17 @@ function hhmm(ts: number) {
   return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 }
 
+// Paginas internas (login/painel) nao mostram o chat de visitantes.
 export default function ChatWidget() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/painel") || pathname.startsWith("/login")) return null;
+  return <Chat />;
+}
+
+function Chat() {
   const [open, setOpen] = useState(false);
+  const [conectado, setConectado] = useState(false);
+  const [falhou, setFalhou] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [wa, setWa] = useState(true);
@@ -54,8 +65,12 @@ export default function ChatWidget() {
 
   useEffect(() => {
     openRef.current = open;
-    if (open) setUnread(0);
   }, [open]);
+
+  function alternar() {
+    setOpen((v) => !v);
+    setUnread(0);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -65,11 +80,23 @@ export default function ChatWidget() {
       const { io } = await import("socket.io-client");
       if (cancelled) return;
 
-      const opts = { transports: ["polling", "websocket"] as ("polling" | "websocket")[] };
+      const opts = {
+        transports: ["polling", "websocket"] as ("polling" | "websocket")[],
+        reconnectionDelayMax: 30000,
+      };
       socket = CHAT_URL ? io(CHAT_URL, opts) : io(opts);
       sockRef.current = socket;
 
-      socket.on("connect", () => socket?.emit("join", { sid: getSid() }));
+      socket.on("connect", () => {
+        setConectado(true);
+        setFalhou(false);
+        socket?.emit("join", { sid: getSid() });
+      });
+      socket.on("disconnect", () => setConectado(false));
+      socket.on("connect_error", () => {
+        setConectado(false);
+        setFalhou(true);
+      });
       socket.on("init", (d: { history: Msg[]; wa: boolean; name?: string }) => {
         seenRef.current = new Set(
           (d.history || []).map((x) => x.id).filter(Boolean) as string[],
@@ -117,7 +144,7 @@ export default function ChatWidget() {
   function send(e?: React.FormEvent) {
     e?.preventDefault();
     const t = text.trim();
-    if (!t || !sockRef.current) return;
+    if (!t || !sockRef.current || !conectado) return;
     sockRef.current.emit("send", { text: t });
     setText("");
   }
@@ -137,11 +164,11 @@ export default function ChatWidget() {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">Atendimento</p>
               <p className="truncate text-xs text-white/80">
-                {!wa ? "Reconectando..." : typing ? "digitando..." : name ? `Olá, ${name}` : "Online agora"}
+                {!conectado ? (falhou ? "Indisponível no momento" : "Conectando...") : !wa ? "Reconectando..." : typing ? "digitando..." : name ? `Olá, ${name}` : "Online agora"}
               </p>
             </div>
             <button
-              onClick={() => setOpen(false)}
+              onClick={alternar}
               aria-label="Fechar chat"
               className="rounded-full p-1.5 hover:bg-white/10"
             >
@@ -197,6 +224,19 @@ export default function ChatWidget() {
                 </div>
               </div>
             )}
+            {falhou && !conectado && (
+              <div className="mx-auto max-w-[92%] rounded-xl bg-white/10 px-4 py-3 text-center text-sm text-white/85">
+                <p>O chat está indisponível agora. Fale com a equipe pelo WhatsApp:</p>
+                <a
+                  href={waLink("Olá! Vim pelo site e quero falar com a equipe.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block rounded-full bg-[#25d366] px-4 py-1.5 font-semibold text-white hover:brightness-110"
+                >
+                  Abrir WhatsApp
+                </a>
+              </div>
+            )}
             <div ref={endRef} />
           </div>
 
@@ -210,7 +250,7 @@ export default function ChatWidget() {
             />
             <button
               type="submit"
-              disabled={!text.trim()}
+              disabled={!text.trim() || !conectado}
               aria-label="Enviar"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ff6a1a] text-white disabled:opacity-40"
             >
@@ -223,8 +263,9 @@ export default function ChatWidget() {
       )}
 
       <button
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Fechar chat" : "Abrir chat no WhatsApp"}
+        onClick={alternar}
+        aria-label={open ? "Fechar chat" : "Abrir chat de atendimento"}
+        aria-expanded={open}
         className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl transition hover:scale-105"
       >
         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
