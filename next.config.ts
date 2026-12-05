@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
-const CHAT_TARGET = process.env.CHAT_PROXY_TARGET || "http://localhost:3005";
+// Mesmo padrao do chat-server (PORT=3001 no chat-server/.env). Se mudar a porta la, defina CHAT_PROXY_TARGET.
+const CHAT_TARGET = process.env.CHAT_PROXY_TARGET || "http://localhost:3001";
 
 const nextConfig: NextConfig = {
   /* config options here */

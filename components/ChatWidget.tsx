@@ -17,7 +17,16 @@ type Msg = {
 
 // Vazio = mesma origem (o Next repassa /socket.io para o servidor de chat).
 // Em producao, defina NEXT_PUBLIC_CHAT_URL com a URL publica do chat-server.
-const CHAT_URL = process.env.NEXT_PUBLIC_CHAT_URL || "";
+const CHAT_URL_ENV = process.env.NEXT_PUBLIC_CHAT_URL || "";
+
+// Um endereco "localhost" so funciona no proprio computador do servidor; para visitantes de fora
+// ele apontaria para a maquina deles. Nesse caso usamos a mesma origem (proxy do Next).
+function urlDoChat() {
+  if (!CHAT_URL_ENV) return "";
+  const local = /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(CHAT_URL_ENV);
+  const paginaLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  return local && !paginaLocal ? "" : CHAT_URL_ENV;
+}
 
 function getSid() {
   try {
@@ -84,7 +93,8 @@ function Chat() {
         transports: ["polling", "websocket"] as ("polling" | "websocket")[],
         reconnectionDelayMax: 30000,
       };
-      socket = CHAT_URL ? io(CHAT_URL, opts) : io(opts);
+      const url = urlDoChat();
+      socket = url ? io(url, opts) : io(opts);
       sockRef.current = socket;
 
       socket.on("connect", () => {
@@ -164,7 +174,7 @@ function Chat() {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">Atendimento</p>
               <p className="truncate text-xs text-white/80">
-                {!conectado ? (falhou ? "Indisponível no momento" : "Conectando...") : !wa ? "Reconectando..." : typing ? "digitando..." : name ? `Olá, ${name}` : "Online agora"}
+                {!conectado ? (falhou ? "Indisponível no momento" : "Conectando...") : !wa ? "Equipe offline no momento" : typing ? "digitando..." : name ? `Olá, ${name}` : "Online agora"}
               </p>
             </div>
             <button
@@ -222,6 +232,19 @@ function Chat() {
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/60 [animation-delay:-0.15s]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-white/60" />
                 </div>
+              </div>
+            )}
+            {conectado && !wa && (
+              <div className="mx-auto max-w-[92%] rounded-xl bg-white/10 px-4 py-3 text-center text-sm text-white/85">
+                <p>A equipe pode demorar a ver mensagens por aqui agora. Se preferir, fale direto pelo WhatsApp:</p>
+                <a
+                  href={waLink("Olá! Vim pelo site e quero falar com a equipe.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block rounded-full bg-[#25d366] px-4 py-1.5 font-semibold text-white hover:brightness-110"
+                >
+                  Abrir WhatsApp
+                </a>
               </div>
             )}
             {falhou && !conectado && (
