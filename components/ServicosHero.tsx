@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useCallback, useRef, useState } from "react";
 import Foto from "@/components/Foto";
 import TowerArt from "@/components/TowerArt";
 import { Icon } from "@/components/Icons";
@@ -102,16 +103,8 @@ export default function ServicosHero() {
   const total = SLIDES.length;
   const [atual, setAtual] = useState(0);
   const [pausado, setPausado] = useState(false);
-  const [reduzir, setReduzir] = useState(false);
+  const reduzir = useReducedMotion();
   const toqueX = useRef<number | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduzir(mq.matches);
-    const f = () => setReduzir(mq.matches);
-    mq.addEventListener("change", f);
-    return () => mq.removeEventListener("change", f);
-  }, []);
 
   const ir = useCallback(
     (i: number) => setAtual((i + total) % total),

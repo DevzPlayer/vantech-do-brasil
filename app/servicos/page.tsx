@@ -4,10 +4,9 @@ import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import ServicosExplorer from "@/components/ServicosExplorer";
 import ServicosHero from "@/components/ServicosHero";
-import ChatWidget from "@/components/ChatWidget";
-import Year from "@/components/Year";
+import Footer from "@/components/Footer";
 import { Icon } from "@/components/Icons";
-import { site } from "@/lib/site";
+import { site, waLink as wa } from "@/lib/site";
 import { regioes } from "@/lib/servicos";
 
 type IconName = React.ComponentProps<typeof Icon>["name"];
@@ -16,10 +15,8 @@ export const metadata: Metadata = {
   title: "Serviços | Vantech Engenharia",
   description:
     "Serviços de engenharia para telecomunicações, energia e infraestrutura: aquisição de sites, vistorias, obras civis e elétricas, instalações e manutenção preventiva.",
+  alternates: { canonical: "/servicos" },
 };
-
-const wa = (msg: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 const pilares = [
   {
@@ -169,18 +166,7 @@ export default function ServicosPage() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 bg-ink-950 py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 text-sm text-slate-500 sm:flex-row">
-          <p>
-            © <Year /> {site.legalName}. Todos os direitos reservados.
-          </p>
-          <Link href="/" className="hover:text-white">
-            Voltar ao início
-          </Link>
-        </div>
-      </footer>
-
-      <ChatWidget />
+      <Footer />
     </>
   );
 }
