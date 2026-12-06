@@ -1,9 +1,10 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { site } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
+import { servicos } from "@/lib/servicos";
 import { Icon } from "./Icons";
 
-const options = [...site.services.map((s) => s.title), "Outro"];
+const options = [...servicos.map((s) => s.titulo), "Outro"];
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -18,12 +19,12 @@ export default function ContactForm() {
       `Serviço: ${d.servico}`,
       `Mensagem: ${d.mensagem}`,
     ].join("\n");
-    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(waLink(text), "_blank", "noopener");
     setSent(true);
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-white/10 bg-ink-800/60 p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
           <span className="mb-1.5 block text-slate-400">Nome</span>
@@ -36,7 +37,10 @@ export default function ContactForm() {
       </div>
       <label className="block text-sm">
         <span className="mb-1.5 block text-slate-400">Serviço de interesse</span>
-        <select name="servico" className="field" defaultValue={options[0]}>
+        <select name="servico" required className="field" defaultValue="">
+          <option value="" disabled>
+            Selecione um serviço
+          </option>
           {options.map((o) => (
             <option key={o} value={o}>
               {o}

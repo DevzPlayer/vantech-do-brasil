@@ -4,7 +4,6 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import ChatWidget from "@/components/ChatWidget";
 import { Icon } from "@/components/Icons";
 import { clientes } from "@/lib/clientes";
 import { contatoOficial } from "@/lib/servicos";
@@ -13,6 +12,7 @@ export const metadata: Metadata = {
   title: "Clientes | Vantech Engenharia",
   description:
     "Operadoras, empresas de torres e fornecedores de tecnologia que contam com a Vantech.",
+  alternates: { canonical: "/clientes" },
 };
 
 export default function ClientesPage() {
@@ -89,7 +89,6 @@ export default function ClientesPage() {
         </section>
       </main>
       <Footer />
-      <ChatWidget />
     </>
   );
 }

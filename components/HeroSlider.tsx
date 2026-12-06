@@ -1,5 +1,6 @@
 "use client";
 
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import Foto from "@/components/Foto";
@@ -56,16 +57,8 @@ const INTERVALO = 6000; // tempo de cada banner, em milissegundos
 export default function HeroSlider() {
   const [atual, setAtual] = useState(0);
   const [pausado, setPausado] = useState(false);
-  const [reduzir, setReduzir] = useState(false);
-
   // Respeita quem pediu menos animação no sistema: nesse caso não troca sozinho.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduzir(mq.matches);
-    const onChange = () => setReduzir(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  const reduzir = useReducedMotion();
 
   const ir = useCallback((i: number) => {
     setAtual((i + slides.length) % slides.length);
