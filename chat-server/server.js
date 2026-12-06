@@ -440,34 +440,78 @@ function cleanName(value) {
     .join(" ");
 }
 
+// ---------- Formatação das mensagens no WhatsApp ----------
+const LINHA = "━━━━━━━━━━━━━━━━";
+
+function quando(ts = Date.now()) {
+  const d = new Date(ts);
+  const data = d.toLocaleDateString("pt-BR", {
+    timeZone: "America/Manaus",
+    day: "2-digit",
+    month: "2-digit",
+  });
+  const hora = d.toLocaleTimeString("pt-BR", {
+    timeZone: "America/Manaus",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return `${data} às ${hora}`;
+}
+
+function haQuanto(ts) {
+  const min = Math.max(1, Math.round((Date.now() - (ts || Date.now())) / 60000));
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `${h} h`;
+  return `${Math.floor(h / 24)} d`;
+}
+
+const NOMES_PAGINA = {
+  "/": "Início",
+  "/servicos": "Serviços",
+  "/clientes": "Clientes",
+  "/quem-somos": "Quem somos",
+};
+
+function nomePagina(page) {
+  if (!page) return "Site";
+  return NOMES_PAGINA[page] ? `${NOMES_PAGINA[page]} (${page})` : page;
+}
+
+function formatarAtendimento(session, text, kind) {
+  if (kind === "msg") {
+    return `💬 *#${session.ticket} · ${session.name}*\n\n${text}`;
+  }
+
+  const titulo =
+    kind === "reopen"
+      ? `🔄 *ATENDIMENTO REABERTO #${session.ticket}*`
+      : `🔔 *NOVO ATENDIMENTO #${session.ticket}*`;
+
+  const mensagem = text
+    ? `💬 *Mensagem:*\n${text}`
+    : "💬 _O cliente ainda não escreveu a dúvida. Você pode puxar a conversa._";
+
+  return [
+    titulo,
+    LINHA,
+    `👤 *Cliente:* ${session.name}`,
+    `🕒 *Início:* ${quando(session.createdAt)}`,
+    `🌐 *Página:* ${nomePagina(session.page)}`,
+    LINHA,
+    mensagem,
+    "",
+    "↩️ _Responda *marcando esta mensagem* para falar com o cliente._",
+    "_Comandos: /ajuda_",
+  ].join("\n");
+}
+
 async function sendToAgents(session, text, kind) {
   if (!sock) {
     throw new Error("WhatsApp ainda não está conectado.");
   }
 
-  let header;
-
-  if (kind === "new") {
-    header =
-      `NOVO ATENDIMENTO #${session.ticket}\n` +
-      `CLIENTE: ${session.name}\n\n`;
-  } else if (kind === "reopen") {
-    header =
-      `ATENDIMENTO REABERTO #${session.ticket}\n` +
-      `CLIENTE: ${session.name}\n\n`;
-  } else {
-    header =
-      `ATENDIMENTO #${session.ticket} · ${session.name}\n\n`;
-  }
-
-  const body =
-    text ||
-    "(cliente acabou de se identificar, ainda sem mensagem)";
-
-  const footer =
-    kind === "msg"
-      ? ""
-      : "\n\nResponda marcando esta mensagem.";
+  const conteudo = formatarAtendimento(session, text, kind);
 
   const targets = session.agent
     ? [session.agent]
@@ -480,7 +524,7 @@ async function sendToAgents(session, text, kind) {
       const jid = await resolveJid(target);
 
       const sent = await sock.sendMessage(jid, {
-        text: header + body + footer,
+        text: conteudo,
       });
 
       console.log("[OUT] ->", jid, "id=", sent?.key?.id);
@@ -650,7 +694,7 @@ function resolveTarget(quotedId, text, agentId) {
 
     if (!session) {
       return {
-        error: `Não achei o atendimento #${ticket}.`,
+        error: `🔎 Não achei o atendimento *#${ticket}*. Veja os abertos com */lista*.`,
       };
     }
 
@@ -686,13 +730,13 @@ function resolveTarget(quotedId, text, agentId) {
 
   if (!mine.length) {
     return {
-      error: "Não há atendimento aberto no momento.",
+      error: "📭 Não há atendimento aberto no momento.",
     };
   }
 
   return {
     error:
-      "Há mais de um atendimento aberto. Responda marcando a mensagem do cliente ou use #número texto. Exemplo: #12 Olá!",
+      "⚠️ Há mais de um atendimento aberto.\nMarque a mensagem do cliente ou use *#número texto*.\nExemplo: _#12 Olá!_",
   };
 }
 
@@ -789,7 +833,7 @@ async function handleIncoming(message) {
     }
 
     await reply(
-      "Você agora está cadastrado como atendente. Digite /ajuda para ver os comandos.",
+      "✅ *Cadastro feito!*\nVocê agora recebe os atendimentos do site.\n\nDigite */ajuda* para ver os comandos.",
     );
 
     return;
@@ -804,7 +848,7 @@ async function handleIncoming(message) {
   if (!text) {
     if (hasMedia) {
       await reply(
-        "Por enquanto o atendimento pelo site aceita apenas mensagens de texto.",
+        "⚠️ O chat do site aceita só *texto* por enquanto. Escreva a resposta em mensagem de texto.",
       );
     }
 
@@ -820,13 +864,18 @@ async function handleIncoming(message) {
     if (name === "ajuda") {
       await reply(
         [
-          "COMANDOS DO ATENDIMENTO",
+          "📖 *COMANDOS DO ATENDIMENTO*",
+          LINHA,
+          "↩️ *Responder um cliente*",
+          "Marque (responda) a mensagem do atendimento e escreva.",
+          "Ou comece com o número: _#12 Olá, tudo bem?_",
           "",
-          "• Responda marcando a mensagem do atendimento.",
-          "• Ou use #12 texto.",
-          "• /lista — atendimentos abertos.",
-          "• /assumir #12 — assume um atendimento.",
-          "• /fim #12 — encerra um atendimento.",
+          "📋 */lista* — atendimentos abertos",
+          "🙋 */assumir #12* — fica com o atendimento",
+          "✅ */fim #12* — encerra o atendimento",
+          "📖 */ajuda* — mostra esta lista",
+          LINHA,
+          "_Dica: ao marcar a mensagem do cliente não é preciso o #número._",
         ].join("\n"),
       );
 
@@ -839,30 +888,29 @@ async function handleIncoming(message) {
       );
 
       if (!active.length) {
-        await reply("Nenhum atendimento aberto.");
+        await reply("📭 Nenhum atendimento aberto no momento.");
         return;
       }
 
       const lines = active.map((session) => {
-        const minutes = Math.max(
-          1,
-          Math.round(
-            (Date.now() - session.lastAt) / 60000,
-          ),
-        );
-
         const owner = session.agent
-          ? ` · atendente ${session.agent}`
-          : "";
+          ? `🙋 com +${String(session.agent).split("@")[0]}`
+          : "⏳ sem atendente";
 
         return (
-          `#${session.ticket} · ${session.name} · ` +
-          `há ${minutes} min${owner}`
+          `*#${session.ticket} · ${session.name}*\n` +
+          `   🕒 última mensagem há ${haQuanto(session.lastAt)} · ${owner}`
         );
       });
 
       await reply(
-        ["ATENDIMENTOS ABERTOS", "", ...lines].join("\n"),
+        [
+          `📋 *ATENDIMENTOS ABERTOS (${active.length})*`,
+          LINHA,
+          ...lines,
+          LINHA,
+          "_Para responder: #número texto_",
+        ].join("\n"),
       );
 
       return;
@@ -890,7 +938,7 @@ async function handleIncoming(message) {
         );
 
         await reply(
-          `Atendimento #${session.ticket} (${session.name}) encerrado.`,
+          `✅ Atendimento *#${session.ticket}* (${session.name}) encerrado.`,
         );
 
         return;
@@ -900,14 +948,14 @@ async function handleIncoming(message) {
       save();
 
       await reply(
-        `Você assumiu o atendimento #${session.ticket} (${session.name}).`,
+        `🙋 Você assumiu o atendimento *#${session.ticket}* (${session.name}).`,
       );
 
       return;
     }
 
     await reply(
-      "Comando não reconhecido. Digite /ajuda.",
+      "❓ Comando não reconhecido. Digite */ajuda* para ver os comandos.",
     );
 
     return;
@@ -928,13 +976,13 @@ async function handleIncoming(message) {
   const body = result.body.trim();
 
   if (!body) {
-    await reply("Mensagem vazia.");
+    await reply("⚠️ Mensagem vazia.");
     return;
   }
 
   if (session.stage === "closed") {
     await reply(
-      `O atendimento #${session.ticket} já foi encerrado.`,
+      `🔒 O atendimento *#${session.ticket}* já foi encerrado. Se o cliente escrever de novo, ele é reaberto.`,
     );
 
     return;
@@ -942,7 +990,7 @@ async function handleIncoming(message) {
 
   if (session.stage !== "active") {
     await reply(
-      `O atendimento #${session.ticket} ainda não foi identificado.`,
+      `⏳ O cliente do atendimento *#${session.ticket}* ainda não informou o nome.`,
     );
 
     return;
@@ -953,7 +1001,7 @@ async function handleIncoming(message) {
     !sameNumber(session.agent, agentId)
   ) {
     await reply(
-      `O atendimento #${session.ticket} já está com outro atendente. Use /assumir #${session.ticket} para assumir.`,
+      `🙋 O atendimento *#${session.ticket}* já está com outro atendente.\nUse */assumir #${session.ticket}* para ficar com ele.`,
     );
 
     return;
@@ -973,8 +1021,8 @@ async function handleIncoming(message) {
           await resolveJid(other),
           {
             text:
-              `Atendimento #${session.ticket} ` +
-              `(${session.name}) foi assumido por +${agentId}.`,
+              `ℹ️ O atendimento *#${session.ticket}* (${session.name}) ` +
+              `foi assumido por +${String(agentId).split("@")[0]}.`,
           },
         );
       } catch {
@@ -987,6 +1035,11 @@ async function handleIncoming(message) {
 
   pushMsg(session, "agent", body, result.quote || null);
 
+  // Reação ✅ na mensagem do atendente: confirma que chegou ao chat do site.
+  sock
+    .sendMessage(remoteJid, { react: { text: "✅", key: message.key } })
+    .catch(() => {});
+
   if (result.implicit) {
     const open = Object.values(state.sessions).filter(
       (item) => item.stage === "active",
@@ -994,7 +1047,7 @@ async function handleIncoming(message) {
 
     if (open > 1) {
       await reply(
-        `Enviado para #${session.ticket} (${session.name}). Para outro cliente, cite a mensagem dele ou use #número.`,
+        `➡️ Enviado para *#${session.ticket}* (${session.name}).\n_Para outro cliente, marque a mensagem dele ou use #número._`,
       );
     }
   }
@@ -1036,7 +1089,8 @@ async function startWA() {
     const options = {
       auth: authState,
       logger: pino({ level: "silent" }),
-      browser: ["Vantech Atendimento", "Chrome", "1.0"],
+      // O pareamento por codigo so funciona com um navegador que o WhatsApp reconhece.
+      browser: B.Browsers?.ubuntu?.("Chrome") ?? ["Ubuntu", "Chrome", "22.04.4"],
       markOnlineOnConnect: false,
       syncFullHistory: false,
       shouldSyncHistoryMessage: () => false,
@@ -1292,11 +1346,21 @@ io.on("connection", (socket) => {
 
     sid = id;
 
+    const page =
+      typeof data?.page === "string" && /^\/[\w\-/]{0,80}$/.test(data.page)
+        ? data.page
+        : null;
+
     console.log("[SITE] join", sid.slice(0, 8));
 
     socket.join(sid);
 
     const session = getSession(sid);
+
+    if (page && session.page !== page) {
+      session.page = page;
+      save();
+    }
 
     socket.emit("init", {
       history: session.history,
