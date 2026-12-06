@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Servidor de chat em Node puro (nao e React).
+    "chat-server/**",
   ]),
 ]);
 

@@ -1,15 +1,17 @@
-// >>> TROCAR: nome, contatos e números são placeholders <<<
+import { contatoOficial } from "@/lib/servicos";
+
+// Dados gerais do site. Telefone, WhatsApp e endereço vêm de contatoOficial (lib/servicos.ts),
+// para existir um único lugar com o número que recebe os contatos.
 export const site = {
   name: "Vantech",
   legalName: "Vantech Engenharia Ltda.",
-  url: "https://Vantech.com.br",
+  url: "https://vantechdobrasil.com.br",
   tagline: "Construindo a estrutura que mantém o Brasil conectado.",
   description:
     "Engenharia civil, telecomunicações e energia: aquisição de sites, torres, infraestrutura elétrica, manutenção e obras. Atendimento em todo o Brasil.",
-  whatsapp: "5592999999999", // DDI + DDD + número, só dígitos
-  phone: "(92) 99999-9999",
-  email: "contato@Vantech.com.br",
-  address: "Manaus — AM",
+  whatsapp: contatoOficial.whatsapp,
+  phone: contatoOficial.telefone,
+  address: contatoOficial.endereco,
   hours: "Seg a Sex, 08h às 18h",
 
   nav: [
@@ -74,3 +76,7 @@ export const site = {
     { q: "Posso contratar só uma etapa, como vistoria?", a: "Pode. Cada serviço pode ser contratado de forma independente ou como parte de um projeto completo." },
   ],
 };
+
+// Link do WhatsApp com mensagem pronta.
+export const waLink = (msg: string) =>
+  `https://wa.me/${contatoOficial.whatsapp}?text=${encodeURIComponent(msg)}`;
