@@ -100,7 +100,7 @@ function Chat() {
       socket.on("connect", () => {
         setConectado(true);
         setFalhou(false);
-        socket?.emit("join", { sid: getSid() });
+        socket?.emit("join", { sid: getSid(), page: window.location.pathname });
       });
       socket.on("disconnect", () => setConectado(false));
       socket.on("connect_error", () => {
@@ -167,14 +167,22 @@ function Chat() {
           role="dialog"
           aria-label="Atendimento por chat"
         >
-          <div className="flex items-center gap-3 bg-gradient-to-r from-[#0a2560] to-[#1450b8] px-4 py-3 text-white">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 font-semibold">
-              V
+          <div className="flex items-center gap-3 bg-gradient-to-r from-[#0a2560] to-[#1450b8] px-4 py-3.5 text-white">
+            <div className="relative shrink-0">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#ff8a3d] to-[#e0530a] text-base font-bold shadow-lg shadow-black/20">
+                V
+              </div>
+              <span
+                aria-hidden="true"
+                className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full ring-2 ring-[#0f3a8a] ${
+                  conectado && wa ? "bg-emerald-400" : "bg-slate-400"
+                }`}
+              />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">Atendimento</p>
-              <p className="truncate text-xs text-white/80">
-                {!conectado ? (falhou ? "Indisponível no momento" : "Conectando...") : !wa ? "Equipe offline no momento" : typing ? "digitando..." : name ? `Olá, ${name}` : "Online agora"}
+              <p className="truncate text-sm font-semibold">Atendimento Vantech</p>
+              <p className="truncate text-xs text-white/80" aria-live="polite">
+                {!conectado ? (falhou ? "Indisponível no momento" : "Conectando...") : !wa ? "Equipe offline no momento" : typing ? "digitando..." : name ? `Olá, ${name}! Equipe online` : "Equipe online · respondemos em minutos"}
               </p>
             </div>
             <button
