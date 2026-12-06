@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
-// Mesmo padrao do chat-server (PORT=3001 no chat-server/.env). Se mudar a porta la, defina CHAT_PROXY_TARGET.
-const CHAT_TARGET = process.env.CHAT_PROXY_TARGET || "http://localhost:3001";
+// Para onde o site repassa o chat (/socket.io).
+// - Na Vercel: servidor publico onde o chat-server roda (gateway na porta 3006 -> chat na 3001).
+// - Local: chat-server na mesma maquina (PORT=3001 no chat-server/.env).
+// CHAT_PROXY_TARGET sobrescreve os dois.
+const CHAT_TARGET =
+  process.env.CHAT_PROXY_TARGET ||
+  (process.env.VERCEL ? "http://143.20.50.201:3006" : "http://localhost:3001");
 
 const nextConfig: NextConfig = {
   /* config options here */
