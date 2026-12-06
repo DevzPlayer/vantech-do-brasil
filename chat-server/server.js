@@ -1036,7 +1036,8 @@ async function startWA() {
     const options = {
       auth: authState,
       logger: pino({ level: "silent" }),
-      browser: ["Vantech Atendimento", "Chrome", "1.0"],
+      // O pareamento por codigo so funciona com um navegador que o WhatsApp reconhece.
+      browser: B.Browsers?.ubuntu?.("Chrome") ?? ["Ubuntu", "Chrome", "22.04.4"],
       markOnlineOnConnect: false,
       syncFullHistory: false,
       shouldSyncHistoryMessage: () => false,
