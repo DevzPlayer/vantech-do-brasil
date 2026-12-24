@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vantech
 
-## Getting Started
+Site da [Vantech](https://www.vantechdobrasil.com.br), empresa de engenharia, telecomunicações e energia. Tem as páginas da empresa, um chat ligado ao WhatsApp dos atendentes e uma área restrita com login.
 
-First, run the development server:
+**[Abrir o site](https://www.vantechdobrasil.com.br)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```mermaid
+flowchart LR
+  V["Visitante"] --> S["Site<br>Next.js na Vercel"]
+  S -- "/socket.io" --> C["Servidor do chat<br>Node.js"]
+  C --> W["WhatsApp<br>dos atendentes"]
+  S -- "/painel" --> B["Supabase<br>usuários"]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## O que tem aqui
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Pasta | O que é |
+| --- | --- |
+| `app/` | Páginas do site, login e painel |
+| `components/` e `lib/` | Partes das telas e regras do servidor |
+| `chat-server/` | Servidor do chat, que roda separado do site |
+| `superbase/schema.sql` | Tabela de usuários do painel |
+| `scripts/usuarios.mjs` | Cria e administra os usuários do painel |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Feito com Next.js 16, React 19, TypeScript e Tailwind CSS 4. O chat usa Express, Socket.IO e Baileys.
 
-## Learn More
+## Rodar o site
 
-To learn more about Next.js, take a look at the following resources:
+Precisa do Node.js 20 ou mais novo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+cp env.example .env.local
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O site abre em `http://localhost:6600`. As páginas públicas funcionam sem preencher nada no `.env.local`.
 
-## Deploy on Vercel
+## Rodar o chat
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+O chat fica num processo à parte porque a conexão com o WhatsApp precisa ficar aberta o tempo todo.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+cd chat-server
+npm install
+cp env.example .env
+npm start
+```
+
+Na primeira vez, ele mostra um QR code no terminal para conectar o WhatsApp. Se `BOT_PAIRING_NUMBER` estiver preenchido, mostra um código no lugar do QR.
+
+Os atendentes podem vir de `AGENT_NUMBERS` ou se cadastrar mandando `/entrar SENHA` para o WhatsApp do chat. Para saber se está no ar, abra `/health`.
+
+## Rodar o painel
+
+O painel mostra o login e a tela inicial. Os módulos de conversas, atendentes e histórico ainda não foram feitos.
+
+1. Rode `superbase/schema.sql` no SQL Editor do Supabase.
+2. Preencha `AUTH_SECRET`, `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` no `.env.local`.
+3. Crie o primeiro usuário:
+
+```bash
+node scripts/usuarios.mjs segredo                      # gera o AUTH_SECRET
+node scripts/usuarios.mjs criar maria admin Maria Silva
+```
+
+O mesmo script troca senha (`senha`), bloqueia (`desativar`), libera (`ativar`) e lista (`listar`).
+
+### Como o login é protegido
+
+- A senha é guardada só como hash `scrypt`, com sal próprio.
+- Cinco erros seguidos bloqueiam o usuário por 15 minutos. Também há um limite por IP.
+- A mensagem de erro é a mesma para usuário errado e senha errada, e o hash é calculado nos dois casos.
+- A tabela tem RLS ligado e nenhuma permissão para a chave pública: só o servidor do site lê.
+- O painel confere no banco, a cada abertura, se o usuário continua ativo. Quem foi desativado sai na hora.
+
+## Variáveis
+
+| Variável | Onde | Para que serve |
+| --- | --- | --- |
+| `AUTH_SECRET` | site | Assina a sessão do painel |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | site, só no servidor | Acesso à tabela de usuários |
+| `CHAT_PROXY_TARGET` | site | Para onde o site repassa `/socket.io` |
+| `NEXT_PUBLIC_CHAT_URL` | site | Endereço público do chat, se não usar o repasse |
+| `PORT`, `ALLOWED_ORIGINS` | chat | Porta e sites que podem abrir o chat |
+| `AGENT_NUMBERS`, `AGENT_PIN` | chat | Quem atende e a senha para se cadastrar |
+| `BOT_PAIRING_NUMBER` | chat | Conecta o WhatsApp por código, sem QR |
